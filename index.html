@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#feb000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FlashMaster" />
+  <meta name="application-name" content="FlashMaster" />
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23feb000'/%3E%3Cg transform='translate(245,240) rotate(-28) translate(-245,-240)'%3E%3Crect x='162' y='42' width='166' height='158' rx='24' fill='%237D6C46'/%3E%3Cellipse cx='245' cy='52' rx='78' ry='26' fill='%238C8984' stroke='%23685A3B' stroke-width='6'/%3E%3Crect x='178' y='206' width='134' height='194' rx='18' fill='%237D6C46'/%3E%3Crect x='210' y='400' width='70' height='26' rx='5' fill='%23685A3B'/%3E%3C/g%3E%3Ctext x='256' y='230' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='900' font-size='94'%3EFlash%3C/text%3E%3Ctext x='256' y='320' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='900' font-size='90'%3EMaster%3C/text%3E%3Ctext x='256' y='402' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='34'%3EZOOM h%C3%A9licon%3C/text%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="512x512" href="" />
+  <link id="dynamicManifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22FlashMaster%20%E2%80%94%20Zoom%20H%C3%A9licon%20escuela%20de%20fotograf%C3%ADa%22%2C%22short_name%22%3A%22FlashMaster%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23feb000%22%2C%22theme_color%22%3A%22%23feb000%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520fill%3D%27%2523feb000%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27240%27%2520text-anchor%3D%27middle%27%2520fill%3D%27%2523FFFFFF%27%2520font-family%3D%27sans-serif%27%2520font-weight%3D%27900%27%2520font-size%3D%2796%27%253EFlash%253C%2Ftext%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27330%27%2520text-anchor%3D%27middle%27%2520fill%3D%27%2523FFFFFF%27%2520font-family%3D%27sans-serif%27%2520font-weight%3D%27900%27%2520font-size%3D%2792%27%253EMaster%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+  <title>FlashMaster App — Zoom Hélicon escuela de fotografía</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              yellow: '#feb000',
+              darkYellow: '#d99600',
+              ink: '#111111',
+              surface: '#F4F6F8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :focus-visible {
+      outline: 3px solid #feb000 !important;
+      outline-offset: 2px !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    select, input {
+      -webkit-user-select: auto;
+      user-select: auto;
+    }
+
+    html, body {
+      height: 100dvh;
+      overflow: hidden;
+      font-size: 16px;
+      line-height: 1.55;
+      background-color: #E5E7EB;
+      color: #111111;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+
+    /* Contenedor tipo dispositivo móvil centrado en escritorio, pantalla completa fija en móvil */
+    .app-shell {
+      height: 100dvh;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #F4F6F8;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 16px 0;
+      }
+      .app-shell {
+        height: calc(100dvh - 32px);
+        border-radius: 36px;
+        border: 6px solid #18181B;
+        overflow: hidden;
+      }
+    }
+
+    /* Áreas seguras superiores e inferiores para iPhone/Android con notch o barra gestual */
+    .app-header {
+      padding-top: max(14px, env(safe-area-inset-top));
+    }
+
+    .bottom-nav {
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+
+    /* Ocultar visualmente todas las barras de scroll manteniendo desplazamiento táctil nativo */
+    .native-scroll {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .native-scroll::-webkit-scrollbar,
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes flashBurst {
+      0% { opacity: 0.95; transform: scale(0.96); }
+      45% { opacity: 0.65; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1.08); }
+    }
+
+    .animate-flash-burst {
+      animation: flashBurst 0.6s ease-out forwards;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .animate-slide-up {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-flash-burst, .animate-slide-up {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-100 selection:text-neutral-950">
+
+  <div id="srLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =====================================================================
+       CARCASA PRINCIPAL DE APLICACIÓN MÓVIL (APP SHELL)
+       ===================================================================== -->
+  <div class="app-shell">
+
+    <!-- BARRA DE ESTADO Y CABECERA NATIVA -->
+    <header class="app-header bg-white border-b border-neutral-200 px-4 pb-3 shrink-0 z-30">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <!-- Emblema oficial FlashMaster Zoom Hélicon -->
+          <div class="w-10 h-10 rounded-2xl bg-[#feb000] text-white flex items-center justify-center shadow-xs overflow-hidden shrink-0 border border-amber-500/40">
+            <svg viewBox="0 0 100 100" class="w-full h-full" aria-label="Logotipo FlashMaster Zoom Hélicon">
+              <rect width="100" height="100" fill="#feb000" />
+              <!-- Silueta de flash inclinado -->
+              <g transform="translate(50,50) rotate(-28) translate(-50,-50)">
+                <rect x="33" y="12" width="34" height="32" rx="5" fill="#7D6C46" />
+                <ellipse cx="50" cy="14" rx="16" ry="5.5" fill="#8C8984" stroke="#6E6040" stroke-width="2" />
+                <rect x="36" y="45" width="28" height="38" rx="4" fill="#7D6C46" />
+                <rect x="43" y="83" width="14" height="6" rx="1.5" fill="#685A3B" />
+              </g>
+              <!-- Letras FM estilizadas en blanco -->
+              <text x="50" y="53" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="22" letter-spacing="-0.5">Flash</text>
+              <text x="50" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="20" letter-spacing="-0.5">Master</text>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base font-black text-neutral-950 leading-tight tracking-tight">
+              FlashMaster <span class="px-1.5 py-0.5 rounded-md bg-brand-yellow text-neutral-950 text-xs font-black">App</span>
+            </h1>
+            <p class="text-[11px] font-bold text-neutral-600">
+              Zoom Hélicon escuela de fotografía
+            </p>
+          </div>
+        </div>
+
+        <!-- Marcador Compacto + Botón Compartir -->
+        <div class="flex items-center gap-2">
+          <div class="px-2.5 py-1 rounded-xl bg-neutral-100 border border-neutral-200 text-right">
+            <span class="text-[10px] font-bold uppercase text-neutral-500 block leading-none">Puntos</span>
+            <span id="txtPoints" class="font-mono font-black text-sm text-neutral-950">0</span>
+          </div>
+
+          <button id="btnShareApp" type="button" class="h-9 px-3 rounded-xl bg-neutral-950 active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer" aria-label="Compartir aplicación con compañeros">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>Compartir</span>
+          </button>
+
+          <button id="btnSound" type="button" class="w-9 h-9 rounded-xl border border-neutral-300 bg-white active:scale-95 flex items-center justify-center text-neutral-950 cursor-pointer" aria-label="Activar o silenciar sonido">
+            <span id="iconSound" class="flex items-center justify-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- TOAST DE NOTIFICACIÓN (COPIADO / COMPARTIDO / RACHAS) -->
+    <div id="appToast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[420px] bg-neutral-950 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold text-center animate-slide-up">
+    </div>
+
+    <!-- ===================================================================
+         ÁREA DE CONTENIDO DESPLAZABLE (VISTAS DE LA APP SIN BARRA DE SCROLL)
+         =================================================================== -->
+    <main class="native-scroll flex-1 px-4 pt-4 pb-6 space-y-4">
+
+      <!-- =================================================================
+           PESTAÑA 1: RETOS INTERACTIVOS DE NÚMERO GUÍA Y POTENCIA
+           ================================================================= -->
+      <section id="viewRetos" class="space-y-4">
+        <!-- Cabecera de Progreso y Racha -->
+        <div class="bg-white rounded-2xl p-4 border border-neutral-200 space-y-2.5">
+          <div class="flex items-center justify-between text-xs font-mono font-bold">
+            <span id="txtChallengeNum" class="text-neutral-600">RETO 1 / 8</span>
+            <span id="txtChallengeBadge" class="px-2 py-0.5 rounded bg-amber-100 text-neutral-950 border border-brand-yellow">FLASH DIRECTO</span>
+            <span id="txtStreak" class="text-neutral-950">Racha: 0 🔥</span>
+          </div>
+          <div class="w-full h-2 bg-neutral-100 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full bg-brand-yellow transition-all duration-300" style="width: 12.5%"></div>
+          </div>
+        </div>
+
+        <!-- Visor de Esquema + Pantalla LCD de Cámara -->
+        <div class="bg-neutral-950 text-white rounded-2xl p-4 space-y-3 relative overflow-hidden">
+          <div id="flashBurstOverlay" class="pointer-events-none absolute inset-0 bg-white opacity-0"></div>
+
+          <div class="flex items-center justify-between text-[11px] font-mono">
+            <span class="text-neutral-400">ESQUEMA DE ILUMINACIÓN</span>
+            <span id="txtDiagramType" class="text-brand-yellow font-bold">Haz Directo</span>
+          </div>
+
+          <!-- Diagrama SVG del esquema del reto -->
+          <div class="rounded-xl bg-neutral-900 border border-neutral-800 p-2">
+            <svg viewBox="0 0 360 118" class="w-full h-auto" role="img" aria-label="Esquema de distancia y trayectoria del flash">
+              <!-- Techo (solo visible en modo rebote) -->
+              <g id="svgCeiling" class="hidden">
+                <rect x="30" y="6" width="300" height="6" rx="2" fill="#52525B" />
+                <text x="180" y="21" text-anchor="middle" fill="#A1A1AA" font-size="8" font-family="JetBrains Mono" font-weight="bold">TECHO BLANCO (REBOTE ×2)</text>
+              </g>
+
+              <!-- Flash -->
+              <rect x="36" y="72" width="26" height="18" rx="3" fill="#feb000" />
+              <text x="49" y="102" text-anchor="middle" fill="#FFFFFF" font-size="8" font-family="JetBrains Mono" font-weight="bold">FLASH</text>
+
+              <!-- Trayectoria directa -->
+              <g id="svgDirectRay">
+                <line x1="66" y1="81" x2="294" y2="81" stroke="#feb000" stroke-width="2" stroke-dasharray="5 3" />
+                <rect x="150" y="71" width="60" height="18" rx="4" fill="#18181B" stroke="#feb000" stroke-width="1" />
+                <text id="svgDirectDistText" x="180" y="83" text-anchor="middle" fill="#FFFFFF" font-size="9" font-family="JetBrains Mono" font-weight="bold">2 m</text>
+              </g>
+
+              <!-- Trayectoria rebotada -->
+              <g id="svgBounceRay" class="hidden">
+                <line x1="54" y1="70" x2="180" y2="14" stroke="#FBBF24" stroke-width="2" stroke-dasharray="4 3" />
+                <line x1="180" y1="14" x2="306" y2="70" stroke="#FBBF24" stroke-width="2" stroke-dasharray="4 3" />
+                <rect x="86" y="34" width="42" height="15" rx="3" fill="#18181B" stroke="#FBBF24" stroke-width="1" />
+                <text id="svgBounceLeg1" x="107" y="44" text-anchor="middle" fill="#FDE68A" font-size="8" font-family="JetBrains Mono" font-weight="bold">2 m</text>
+                <rect x="232" y="34" width="42" height="15" rx="3" fill="#18181B" stroke="#FBBF24" stroke-width="1" />
+                <text id="svgBounceLeg2" x="253" y="44" text-anchor="middle" fill="#FDE68A" font-size="8" font-family="JetBrains Mono" font-weight="bold">2 m</text>
+              </g>
+
+              <!-- Modificador / Filtro -->
+              <g id="svgModifier" class="hidden">
+                <rect x="74" y="65" width="8" height="32" rx="2" fill="#38BDF8" />
+                <text id="svgModLabel" x="88" y="60" text-anchor="start" fill="#7DD3FC" font-size="8" font-family="JetBrains Mono" font-weight="bold">-1 PASO</text>
+              </g>
+
+              <!-- Sujeto -->
+              <circle cx="310" cy="81" r="14" fill="#FFFFFF" />
+              <text x="310" y="84" text-anchor="middle" fill="#111111" font-size="8" font-family="Inter" font-weight="900">SUJETO</text>
+            </svg>
+          </div>
+
+          <!-- Pantalla LCD de datos de cámara y flash -->
+          <div class="grid grid-cols-4 gap-1.5 text-center font-mono">
+            <div class="bg-neutral-900 rounded-xl p-2 border border-neutral-800">
+              <span class="text-[10px] text-neutral-400 block">FLASH</span>
+              <span id="lcdGn" class="text-sm font-black text-brand-yellow">NG 32</span>
+            </div>
+            <div class="bg-neutral-900 rounded-xl p-2 border border-neutral-800">
+              <span class="text-[10px] text-neutral-400 block">APERTURA</span>
+              <span id="lcdAperture" class="text-sm font-black text-white">f/5.6</span>
+            </div>
+            <div class="bg-neutral-900 rounded-xl p-2 border border-neutral-800">
+              <span class="text-[10px] text-neutral-400 block">ISO</span>
+              <span id="lcdIso" class="text-sm font-black text-white">200</span>
+            </div>
+            <div class="bg-neutral-900 rounded-xl p-2 border border-neutral-800">
+              <span class="text-[10px] text-neutral-400 block">VELOC.</span>
+              <span id="lcdShutter" class="text-sm font-black text-white">1/125</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enunciado del Caso Práctico -->
+        <div class="bg-white rounded-2xl p-4 border border-neutral-200 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <h2 id="txtScenarioTitle" class="text-base font-black text-neutral-950 leading-snug">1. Retrato directo en estudio</h2>
+            <button id="btnShowHint" type="button" class="shrink-0 px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold text-xs cursor-pointer">
+              💡 Pista
+            </button>
+          </div>
+          <p id="txtScenarioStory" class="text-sm text-neutral-800 leading-relaxed"></p>
+          <div id="boxSetupAlert" class="p-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-xs font-medium text-neutral-700"></div>
+          <div id="hintBox" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 font-medium"></div>
+        </div>
+
+        <!-- Pasos de Cálculo Interactivo -->
+        <div class="bg-white rounded-2xl p-4 border border-neutral-200 space-y-3.5">
+          <h3 class="text-sm font-black uppercase tracking-wide text-neutral-950">Calcula la Potencia Paso a Paso</h3>
+
+          <div>
+            <label for="selCalcAperture" class="block text-xs font-bold text-neutral-800 mb-1">
+              Paso 1. Apertura base (NG ÷ Distancia efectiva):
+            </label>
+            <select id="selCalcAperture" class="w-full p-2.5 rounded-xl border-2 border-neutral-300 bg-white font-mono font-bold text-sm text-neutral-950">
+              <option value="">Selecciona el f/ resultante...</option>
+              <option value="f/1.4">f/1.4</option>
+              <option value="f/2">f/2</option>
+              <option value="f/2.8">f/2.8</option>
+              <option value="f/4">f/4</option>
+              <option value="f/5.6">f/5.6</option>
+              <option value="f/8">f/8</option>
+              <option value="f/11">f/11</option>
+              <option value="f/16">f/16</option>
+              <option value="f/22">f/22</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="selApertureStops" class="block text-xs font-bold text-neutral-800 mb-1">
+                Paso 2. Dif. de f/ cámara:
+              </label>
+              <select id="selApertureStops" class="w-full p-2.5 rounded-xl border-2 border-neutral-300 bg-white font-mono font-bold text-xs text-neutral-950">
+                <option value="">Pasos f/...</option>
+                <option value="+2">+2 pasos (subir)</option>
+                <option value="+1">+1 paso (subir)</option>
+                <option value="0">0 pasos (igual)</option>
+                <option value="-1">-1 paso (bajar)</option>
+                <option value="-2">-2 pasos (bajar)</option>
+                <option value="-3">-3 pasos (bajar)</option>
+                <option value="-4">-4 pasos (bajar)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="selIsoStops" class="block text-xs font-bold text-neutral-800 mb-1">
+                Paso 3. Dif. ISO vs 100:
+              </label>
+              <select id="selIsoStops" class="w-full p-2.5 rounded-xl border-2 border-neutral-300 bg-white font-mono font-bold text-xs text-neutral-950">
+                <option value="">Pasos ISO...</option>
+                <option value="0">0 pasos (ISO 100)</option>
+                <option value="-1">-1 paso (ISO 200)</option>
+                <option value="-2">-2 pasos (ISO 400)</option>
+                <option value="-3">-3 pasos (ISO 800)</option>
+                <option value="-4">-4 pasos (ISO 1600)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs font-bold text-neutral-800 mb-1.5">
+              Paso 4. Potencia final del flash (incluyendo filtros/HSS):
+            </span>
+            <div id="powerSelectorGrid" role="radiogroup" aria-label="Potencia manual del flash" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- Caja de Feedback -->
+          <div id="feedbackBox" class="hidden">
+            <div class="flex items-center gap-2">
+              <span id="fbEmoji" class="text-lg"></span>
+              <h4 id="fbHeading" class="text-base font-black"></h4>
+            </div>
+            <div id="fbBreakdown" class="text-xs text-neutral-900 space-y-1.5 leading-relaxed"></div>
+          </div>
+
+          <button id="btnVerifyChallenge" type="button" class="w-full py-3.5 rounded-xl bg-brand-yellow hover:bg-brand-darkYellow active:scale-98 text-neutral-950 font-black text-sm shadow-xs transition cursor-pointer">
+            Disparar Flash y Verificar
+          </button>
+
+          <button id="btnNextChallenge" type="button" class="hidden w-full py-3.5 rounded-xl bg-neutral-950 active:scale-98 text-white font-black text-sm transition cursor-pointer">
+            Siguiente Reto →
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           PESTAÑA 2: CALCULADORA DE PLATÓ MULTILUZ EN VIVO
+           ================================================================= -->
+      <section id="viewCalculadora" class="hidden space-y-4">
+        <!-- Visor Principal Estilo Fotómetro Profesional -->
+        <div class="bg-neutral-950 text-white rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono uppercase tracking-wider text-neutral-400">Esquema de Iluminación · Cámara Base</span>
+            <span id="sbActiveCountBadge" class="px-2.5 py-0.5 rounded bg-brand-yellow text-neutral-950 font-mono text-[11px] font-black">
+              1 LUZ ACTIVA
+            </span>
+          </div>
+
+          <!-- Esquema Visual Top-Down del Plató con hasta 4 Luces -->
+          <div class="rounded-xl bg-neutral-900 border border-neutral-800 p-2">
+            <svg id="studioSchematicSvg" viewBox="0 0 360 150" class="w-full h-auto" role="img" aria-label="Diagrama cenital del esquema de iluminación del plató">
+              <!-- Fondo y Sujeto central -->
+              <rect x="130" y="8" width="100" height="6" rx="2" fill="#3F3F46" />
+              <text x="180" y="23" text-anchor="middle" fill="#71717A" font-size="8" font-family="JetBrains Mono" font-weight="bold">FONDO DE PLATÓ</text>
+              
+              <!-- Sujeto -->
+              <circle cx="180" cy="68" r="14" fill="#FFFFFF" />
+              <text x="180" y="71" text-anchor="middle" fill="#111111" font-size="8" font-family="Inter" font-weight="900">SUJETO</text>
+
+              <!-- Cámara -->
+              <rect x="166" y="122" width="28" height="16" rx="3" fill="#27272A" stroke="#FFFFFF" stroke-width="1.5" />
+              <rect x="174" y="117" width="12" height="5" rx="1" fill="#FFFFFF" />
+              <text x="180" y="147" text-anchor="middle" fill="#A1A1AA" font-size="8" font-family="JetBrains Mono" font-weight="bold">CÁMARA</text>
+
+              <!-- Contenedor dinámico de luces -->
+              <g id="svgLightsLayer"></g>
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center font-mono text-xs">
+            <div class="bg-neutral-900 rounded-xl p-2 border border-neutral-800">
+              <span class="text-neutral-400 text-[10px] block">APERTURA</span>
+              <span id="sbHudAperture" class="font-black text-base text-white">f/5.6</span>
+            </div>
+            <div class="bg-neutral-900 rounded-xl p-2 border border-neutral-800">
+              <span class="text-neutral-400 text-[10px] block">ISO CÁMARA</span>
+              <span id="sbHudIso" class="font-black text-base text-white">ISO 200</span>
+            </div>
+            <div class="bg-neutral-900 rounded-xl p-2 border border-neutral-800">
+              <span class="text-neutral-400 text-[10px] block">VELOCIDAD</span>
+              <span id="sbHudShutter" class="font-black text-base text-brand-yellow">1/125s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. PARÁMETROS MAESTROS DE CÁMARA (CON TERCIOS Y VELOCIDAD AMPLIADA) -->
+        <div class="bg-white rounded-2xl p-4 border border-neutral-200 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-black text-neutral-950">1. Parámetros de Cámara</h2>
+            <span class="text-[11px] font-mono font-bold text-neutral-500">Tercios incluidos</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <!-- Apertura con tercios -->
+            <div>
+              <label for="sbAperture" class="text-xs font-mono font-bold text-neutral-700 block mb-1">Apertura (f/ + tercios)</label>
+              <select id="sbAperture" class="w-full p-2.5 rounded-xl border-2 border-neutral-300 bg-white font-mono font-bold text-sm text-neutral-950 focus:border-brand-yellow">
+                <!-- Poblado dinámicamente desde PDF_TABLE_ROWS -->
+              </select>
+            </div>
+
+            <!-- ISO ampliado con tercios hasta 12800 -->
+            <div>
+              <label for="sbIso" class="text-xs font-mono font-bold text-neutral-700 block mb-1">ISO Cámara (hasta 12800)</label>
+              <select id="sbIso" class="w-full p-2.5 rounded-xl border-2 border-neutral-300 bg-white font-mono font-bold text-sm text-neutral-950 focus:border-brand-yellow">
+                <!-- Poblado dinámicamente -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Selector Desplazable Amplio de Velocidad de Obturación y Sincronización -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="sbShutterScroll" class="text-xs font-mono font-bold text-neutral-700">Velocidad de Obturación (desliza para elegir)</label>
+              <span id="sbShutterSyncTag" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-neutral-100 text-neutral-700">Sincro Normal</span>
+            </div>
+            <div id="sbShutterScroll" class="no-scrollbar max-h-36 overflow-y-auto rounded-xl border-2 border-neutral-300 divide-y divide-neutral-200 bg-neutral-50" role="listbox" aria-label="Velocidades de obturación">
+              <!-- Poblado dinámicamente -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. ESQUEMA DE LUCES DEL PLATÓ (HASTA 4 FLASHES) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <h2 class="text-base font-black text-neutral-950">2. Unidades de Flash (<span id="txtLightCounter">1/4</span>)</h2>
+              <p class="text-xs text-neutral-600">Calculadas según los datos de cámara</p>
+            </div>
+            <button id="btnAddLight" type="button" class="px-3.5 py-2 rounded-xl bg-brand-yellow active:scale-95 hover:bg-brand-darkYellow text-neutral-950 font-black text-xs flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Añadir luz</span>
+            </button>
+          </div>
+
+          <div id="lightsContainer" class="space-y-3">
+            <!-- Tarjetas dinámicas de luces (Principal, Secundaria, Relleno, Contra) -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           PESTAÑA 3: TABLA OFICIAL DE EQUIVALENCIAS (CHULETA MÓVIL)
+           ================================================================= -->
+      <section id="viewTabla" class="hidden space-y-3">
+        <div class="bg-white rounded-2xl p-4 border border-neutral-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-black text-neutral-950">Tabla de Pasos y Tercios</h2>
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-950 cursor-pointer">
+              <input id="chkOnlyFullStops" type="checkbox" class="accent-brand-yellow w-4 h-4" />
+              <span>Solo pasos enteros</span>
+            </label>
+          </div>
+          <p class="text-xs text-neutral-600">
+            Desliza para consultar la correspondencia exacta entre Apertura, Velocidad, ISO y Flash.
+          </p>
+
+          <div class="no-scrollbar overflow-x-auto border border-neutral-200 rounded-xl mt-2">
+            <table class="w-full text-left border-collapse font-mono text-xs">
+              <thead>
+                <tr class="bg-neutral-950 text-white">
+                  <th class="p-2.5">Paso</th>
+                  <th class="p-2.5">f/</th>
+                  <th class="p-2.5">Veloc.</th>
+                  <th class="p-2.5">ISO</th>
+                  <th class="p-2.5 text-brand-yellow">Flash</th>
+                </tr>
+              </thead>
+              <tbody id="referenceTableBody" class="divide-y divide-neutral-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           PESTAÑA 4: GUÍA RÁPIDA, AUTORÍA Y COMPARTIR APP
+           ================================================================= -->
+      <section id="viewGuia" class="hidden space-y-3">
+        <!-- Tarjeta de Autoría e Institución con Logotipo Oficial Completo -->
+        <div class="bg-white rounded-2xl p-4 border-2 border-neutral-950 space-y-3">
+          <div class="flex items-center gap-3.5">
+            <!-- Insignia cuadrada fiel al logotipo oficial -->
+            <div class="w-20 h-20 rounded-2xl bg-[#feb000] shrink-0 overflow-hidden shadow-xs border border-amber-500/40">
+              <svg viewBox="0 0 200 200" class="w-full h-full" role="img" aria-label="Logotipo oficial FlashMaster Zoom Hélicon escuela de fotografía">
+                <rect width="200" height="200" fill="#feb000" />
+                <!-- Silueta de flash inclinado -->
+                <g transform="translate(96,95) rotate(-28) translate(-96,-95)">
+                  <rect x="64" y="16" width="64" height="62" rx="10" fill="#7D6C46" />
+                  <ellipse cx="96" cy="20" rx="30" ry="11" fill="#8C8984" stroke="#6E6040" stroke-width="3" />
+                  <rect x="70" y="80" width="52" height="76" rx="8" fill="#7D6C46" />
+                  <rect x="82" y="156" width="28" height="10" rx="2" fill="#685A3B" />
+                </g>
+                <!-- Tipografía blanca redondeada Flash Master -->
+                <text x="100" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="37" letter-spacing="-1">Flash</text>
+                <text x="100" y="130" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="36" letter-spacing="-1">Master</text>
+                <!-- Sello inferior ZOOM hélicon con diafragmas -->
+                <text x="72" y="156" text-anchor="end" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="16">Z</text>
+                <circle cx="82" cy="150" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" />
+                <line x1="78" y1="146" x2="86" y2="154" stroke="#FFFFFF" stroke-width="1.3" />
+                <line x1="86" y1="146" x2="78" y2="154" stroke="#FFFFFF" stroke-width="1.3" />
+                <circle cx="98" cy="150" r="6.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" />
+                <line x1="94" y1="146" x2="102" y2="154" stroke="#FFFFFF" stroke-width="1.3" />
+                <line x1="102" y1="146" x2="94" y2="154" stroke="#FFFFFF" stroke-width="1.3" />
+                <text x="108" y="156" text-anchor="start" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="16">M</text>
+                <text x="100" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="15">hélicon</text>
+                <text x="100" y="185" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="600" font-size="7.2" letter-spacing="0.8">ESCUELA DE FOTOGRAFÍA</text>
+                <line x1="56" y1="189" x2="144" y2="189" stroke="#FFFFFF" stroke-width="1" />
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-brand-yellow text-neutral-950 text-[10px] font-mono font-black uppercase tracking-wider mb-1">Autoría y Desarrollo Didáctico</span>
+              <h2 class="text-base font-black text-neutral-950 leading-tight">Fernando Pantaleón</h2>
+              <p class="text-xs font-bold text-neutral-700">Zoom Hélicon escuela de fotografía</p>
+              <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-amber-100 text-amber-950 font-mono text-[10px] font-bold">
+                Icono PWA Instalable Activo
+              </span>
+            </div>
+          </div>
+          <p class="text-xs text-neutral-600 leading-relaxed pt-2 border-t border-neutral-200">
+            Herramienta educativa diseñada para los alumnos de iluminación fotográfica, orientada al dominio práctico del Número Guía, la ley inversa del cuadrado y los esquemas de flash de mano.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-neutral-200 space-y-3">
+          <h3 class="text-base font-black text-neutral-950">Fórmulas Esenciales</h3>
+
+          <div class="p-3 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1">
+            <span class="inline-block px-2 py-0.5 rounded bg-brand-yellow text-neutral-950 text-[10px] font-mono font-black">1. FÓRMULA BASE</span>
+            <p class="text-sm font-bold text-neutral-950">f/ = Número Guía ÷ Distancia</p>
+            <p class="text-xs text-neutral-700">Medido a 1 metro, ISO 100 y potencia 1/1. El estándar suele ser NG 32.</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1">
+            <span class="inline-block px-2 py-0.5 rounded bg-brand-yellow text-neutral-950 text-[10px] font-mono font-black">2. APERTURA E ISO</span>
+            <p class="text-xs text-neutral-700">
+              • Cuenta los pasos entre el <strong>f/</strong> de la fórmula y el <strong>f/</strong> de cámara y réstalos al flash.<br>
+              • Por cada paso que subes el ISO respecto a <strong>ISO 100</strong>, baja 1 paso más el flash.
+            </p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-neutral-50 border border-neutral-200 space-y-1">
+            <span class="inline-block px-2 py-0.5 rounded bg-brand-yellow text-neutral-950 text-[10px] font-mono font-black">3. REBOTE, FILTROS Y VELOCIDAD</span>
+            <p class="text-xs text-neutral-700">
+              • <strong>Rebote:</strong> Suma la distancia total y multiplícala <strong>× 2</strong>.<br>
+              • <strong>Modificadores:</strong> Quitan de 1 a 3 pasos (compensa subiendo flash).<br>
+              • <strong>Velocidad:</strong> Solo afecta si superas la velocidad máx. de sincronización (HSS).
+            </p>
+          </div>
+        </div>
+
+        <!-- Tarjeta para Compartir en Clase / WhatsApp / QR -->
+        <div class="bg-neutral-950 text-white rounded-2xl p-4 space-y-3">
+          <h3 class="text-base font-black">Comparte esta App en Clase</h3>
+          <p class="text-xs text-neutral-300 leading-relaxed">
+            Envía el enlace a tus compañeros de <strong>Zoom Hélicon escuela de fotografía</strong> o selecciona <strong>"Añadir a pantalla de inicio"</strong> en el menú del navegador móvil.
+          </p>
+          <button id="btnShareCard" type="button" class="w-full py-3 rounded-xl bg-brand-yellow active:scale-98 text-neutral-950 font-black text-sm cursor-pointer">
+            Enviar enlace o copiar invitación
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           VISTA RESUMEN FINAL DE LOS 8 RETOS
+           ================================================================= -->
+      <section id="viewSummary" class="hidden bg-white rounded-2xl p-6 border border-neutral-200 text-center space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-brand-yellow text-neutral-950 flex items-center justify-center font-mono font-black text-2xl mx-auto">
+          ⚡
+        </div>
+        <h2 class="text-xl font-black text-neutral-950">¡Entrenamiento Completado!</h2>
+        <p class="text-sm text-neutral-700">
+          Dominas el cálculo de Número Guía, rebotes, modificadores, ISO y sincronización de flash.
+        </p>
+        <div class="flex justify-center gap-6 p-4 rounded-xl bg-neutral-50 border border-neutral-200">
+          <div>
+            <span class="text-[11px] font-bold uppercase text-neutral-500 block">Puntos</span>
+            <span id="summaryPoints" class="text-2xl font-mono font-black text-neutral-950 px-2 py-0.5 rounded bg-brand-yellow inline-block mt-0.5">0</span>
+          </div>
+          <div class="w-0.5 bg-neutral-200"></div>
+          <div>
+            <span class="text-[11px] font-bold uppercase text-neutral-500 block">Aciertos</span>
+            <span id="summaryHits" class="text-2xl font-mono font-black text-neutral-950">0 / 8</span>
+          </div>
+        </div>
+        <button id="btnRestartStudio" type="button" class="w-full py-3.5 rounded-xl bg-brand-yellow text-neutral-950 font-black text-sm cursor-pointer">
+          Repetir los 8 Retos
+        </button>
+      </section>
+
+    </main>
+
+    <!-- ===================================================================
+         BARRA DE NAVEGACIÓN INFERIOR NATIVA CON ICONOS GEOMÉTRICOS ELEGANTES
+         =================================================================== -->
+    <nav class="bottom-nav bg-white border-t border-neutral-200 px-2 pt-2 shrink-0 z-30 grid grid-cols-4 gap-1" aria-label="Navegación principal móvil">
+      <button type="button" data-nav="retos" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl bg-brand-yellow text-neutral-950 font-black cursor-pointer">
+        <svg class="nav-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+        </svg>
+        <span class="text-[11px] mt-1">Retos</span>
+      </button>
+
+      <button type="button" data-nav="calculadora" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-neutral-900 font-semibold cursor-pointer">
+        <svg class="nav-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="3" width="16" height="18" rx="3"></rect>
+          <line x1="8" y1="8" x2="16" y2="8"></line>
+          <circle cx="9" cy="13" r="1" fill="currentColor"></circle>
+          <circle cx="15" cy="13" r="1" fill="currentColor"></circle>
+          <circle cx="9" cy="17" r="1" fill="currentColor"></circle>
+          <circle cx="15" cy="17" r="1" fill="currentColor"></circle>
+        </svg>
+        <span class="text-[11px] mt-1">Plató</span>
+      </button>
+
+      <button type="button" data-nav="tabla" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-neutral-900 font-semibold cursor-pointer">
+        <svg class="nav-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <line x1="3" y1="15" x2="21" y2="15"></line>
+          <line x1="9" y1="4" x2="9" y2="20"></line>
+        </svg>
+        <span class="text-[11px] mt-1">Tabla</span>
+      </button>
+
+      <button type="button" data-nav="guia" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-neutral-900 font-semibold cursor-pointer">
+        <svg class="nav-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="3 20 21 20 3 4 3 20"></polygon>
+          <line x1="7" y1="16" x2="11" y2="16"></line>
+        </svg>
+        <span class="text-[11px] mt-1">Fórmulas</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. MOTOR DE SONIDO (WEB AUDIO API)
+       ========================================================================= */
+    const sound = {
+      ctx: null,
+      muted: false,
+      play(freq, type, dur, delay = 0) {
+        if (this.muted) return;
+        try {
+          if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + dur);
+        } catch (e) {}
+      },
+      click() { this.play(520, 'sine', 0.04); },
+      flashPop() {
+        this.play(900, 'sine', 0.06, 0);
+        this.play(1340, 'triangle', 0.08, 0.03);
+      },
+      ok() {
+        this.play(523.25, 'triangle', 0.11, 0);
+        this.play(659.25, 'triangle', 0.13, 0.08);
+        this.play(783.99, 'triangle', 0.2, 0.16);
+      },
+      err() {
+        this.play(210, 'sawtooth', 0.15, 0);
+        this.play(170, 'sawtooth', 0.2, 0.13);
+      }
+    };
+
+    /* =========================================================================
+       2. DATOS DE EQUIVALENCIAS DEL PDF Y ESCALAS EN TERCIOS
+       ========================================================================= */
+    const FULL_STOPS_F = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22];
+    const POWER_STEPS = ['1/1', '1/2', '1/4', '1/8', '1/16', '1/32', '1/64', '1/128', '1/256'];
+
+    // Escala completa de aperturas con tercios (cada índice = 1/3 de paso)
+    const APERTURE_THIRDS = [
+      { label: 'f/1.4 (Paso entero)', val: 1.4, idx: 0, full: true },
+      { label: 'f/1.6 (+1/3)', val: 1.6, idx: 1, full: false },
+      { label: 'f/1.8 (+2/3)', val: 1.8, idx: 2, full: false },
+      { label: 'f/2 (Paso entero)', val: 2, idx: 3, full: true },
+      { label: 'f/2.2 (+1/3)', val: 2.2, idx: 4, full: false },
+      { label: 'f/2.5 (+2/3)', val: 2.5, idx: 5, full: false },
+      { label: 'f/2.8 (Paso entero)', val: 2.8, idx: 6, full: true },
+      { label: 'f/3.2 (+1/3)', val: 3.2, idx: 7, full: false },
+      { label: 'f/3.5 (+2/3)', val: 3.5, idx: 8, full: false },
+      { label: 'f/4 (Paso entero)', val: 4, idx: 9, full: true },
+      { label: 'f/4.5 (+1/3)', val: 4.5, idx: 10, full: false },
+      { label: 'f/5.0 (+2/3)', val: 5.0, idx: 11, full: false },
+      { label: 'f/5.6 (Paso entero)', val: 5.6, idx: 12, full: true },
+      { label: 'f/6.3 (+1/3)', val: 6.3, idx: 13, full: false },
+      { label: 'f/7.1 (+2/3)', val: 7.1, idx: 14, full: false },
+      { label: 'f/8 (Paso entero)', val: 8, idx: 15, full: true },
+      { label: 'f/9 (+1/3)', val: 9, idx: 16, full: false },
+      { label: 'f/10 (+2/3)', val: 10, idx: 17, full: false },
+      { label: 'f/11 (Paso entero)', val: 11, idx: 18, full: true },
+      { label: 'f/13 (+1/3)', val: 13, idx: 19, full: false },
+      { label: 'f/14 (+2/3)', val: 14, idx: 20, full: false },
+      { label: 'f/16 (Paso entero)', val: 16, idx: 21, full: true },
+      { label: 'f/18 (+1/3)', val: 18, idx: 22, full: false },
+      { label: 'f/20 (+2/3)', val: 20, idx: 23, full: false },
+      { label: 'f/22 (Paso entero)', val: 22, idx: 24, full: true }
+    ];
+
+    // Escala completa de ISO con tercios hasta 12800 (cada índice = 1/3 de paso respecto a ISO 100)
+    const ISO_THIRDS = [
+      { label: 'ISO 100 (Base NG)', val: 100, idx: 0, full: true },
+      { label: 'ISO 125 (+1/3)', val: 125, idx: 1, full: false },
+      { label: 'ISO 160 (+2/3)', val: 160, idx: 2, full: false },
+      { label: 'ISO 200 (+1 paso)', val: 200, idx: 3, full: true },
+      { label: 'ISO 250 (+1 1/3)', val: 250, idx: 4, full: false },
+      { label: 'ISO 320 (+1 2/3)', val: 320, idx: 5, full: false },
+      { label: 'ISO 400 (+2 pasos)', val: 400, idx: 6, full: true },
+      { label: 'ISO 500 (+2 1/3)', val: 500, idx: 7, full: false },
+      { label: 'ISO 640 (+2 2/3)', val: 640, idx: 8, full: false },
+      { label: 'ISO 800 (+3 pasos)', val: 800, idx: 9, full: true },
+      { label: 'ISO 1000 (+3 1/3)', val: 1000, idx: 10, full: false },
+      { label: 'ISO 1250 (+3 2/3)', val: 1250, idx: 11, full: false },
+      { label: 'ISO 1600 (+4 pasos)', val: 1600, idx: 12, full: true },
+      { label: 'ISO 2000 (+4 1/3)', val: 2000, idx: 13, full: false },
+      { label: 'ISO 2500 (+4 2/3)', val: 2500, idx: 14, full: false },
+      { label: 'ISO 3200 (+5 pasos)', val: 3200, idx: 15, full: true },
+      { label: 'ISO 4000 (+5 1/3)', val: 4000, idx: 16, full: false },
+      { label: 'ISO 5000 (+5 2/3)', val: 5000, idx: 17, full: false },
+      { label: 'ISO 6400 (+6 pasos)', val: 6400, idx: 18, full: true },
+      { label: 'ISO 8000 (+6 1/3)', val: 8000, idx: 19, full: false },
+      { label: 'ISO 10000 (+6 2/3)', val: 10000, idx: 20, full: false },
+      { label: 'ISO 12800 (+7 pasos)', val: 12800, idx: 21, full: true }
+    ];
+
+    // Lista amplia de velocidades de obturación desplazable (con indicaciones de sincronización y HSS)
+    const SHUTTER_OPTIONS = [
+      { id: '1s', label: '1"', tag: 'Sincro lenta (ambiente alto)', hssThirds: 0 },
+      { id: '1_2', label: '1/2"', tag: 'Sincro lenta', hssThirds: 0 },
+      { id: '1_4', label: '1/4"', tag: 'Sincro lenta', hssThirds: 0 },
+      { id: '1_8', label: '1/8"', tag: 'Sincro lenta', hssThirds: 0 },
+      { id: '1_15', label: '1/15"', tag: 'Dentro de sincro', hssThirds: 0 },
+      { id: '1_30', label: '1/30"', tag: 'Dentro de sincro', hssThirds: 0 },
+      { id: '1_60', label: '1/60"', tag: 'Sincro estándar', hssThirds: 0 },
+      { id: '1_100', label: '1/100"', tag: 'Sincro estudio', hssThirds: 0 },
+      { id: '1_125', label: '1/125"', tag: 'Sincro estudio', hssThirds: 0 },
+      { id: '1_160', label: '1/160"', tag: 'Sincro estudio', hssThirds: 0 },
+      { id: '1_200', label: '1/200"', tag: 'Límite máx. sincro habitual', hssThirds: 0 },
+      { id: '1_250', label: '1/250"', tag: 'Límite máx. sincro pro', hssThirds: 0 },
+      { id: '1_320', label: '1/320"', tag: 'HSS (+1/3 paso sobre sincro)', hssThirds: 1 },
+      { id: '1_400', label: '1/400"', tag: 'HSS (+2/3 paso sobre sincro)', hssThirds: 2 },
+      { id: '1_500', label: '1/500"', tag: 'HSS (+1 paso sobre sincro)', hssThirds: 3 },
+      { id: '1_640', label: '1/640"', tag: 'HSS (+1 1/3 pasos)', hssThirds: 4 },
+      { id: '1_800', label: '1/800"', tag: 'HSS (+1 2/3 pasos)', hssThirds: 5 },
+      { id: '1_1000', label: '1/1000"', tag: 'HSS (+2 pasos sobre sincro)', hssThirds: 6 },
+      { id: '1_1250', label: '1/1250"', tag: 'HSS (+2 1/3 pasos)', hssThirds: 7 },
+      { id: '1_1600', label: '1/1600"', tag: 'HSS (+2 2/3 pasos)', hssThirds: 8 },
+      { id: '1_2000', label: '1/2000"', tag: 'HSS (+3 pasos sobre sincro)', hssThirds: 9 },
+      { id: '1_4000', label: '1/4000"', tag: 'HSS (+4 pasos sobre sincro)', hssThirds: 12 },
+      { id: '1_8000', label: '1/8000"', tag: 'HSS (+5 pasos sobre sincro)', hssThirds: 15 }
+    ];
+
+    // Escala de potencias en tercios según la tabla del PDF
+    const FLASH_POWER_THIRDS = [
+      '1/1', '1/2+0,7', '1/2+0,3',
+      '1/2', '1/4+0,7', '1/4+0,3',
+      '1/4', '1/8+0,7', '1/8+0,3',
+      '1/8', '1/16+0,7', '1/16+0,3',
+      '1/16', '1/32+0,7', '1/32+0,3',
+      '1/32', '1/64+0,7', '1/64+0,3',
+      '1/64', '1/128+0,7', '1/128+0,3',
+      '1/128', '1/256+0,7', '1/256+0,3',
+      '1/256'
+    ];
+
+    // Filas completas de la tabla oficial del PDF (Pasos enteros y tercios)
+    const PDF_TABLE_ROWS = [
+      { inc: 'Paso entero', f: 'f/1.4', shutter: '1"', iso: '100', flash: '1/1', full: true },
+      { inc: '+ 1/3 paso', f: 'f/1.6', shutter: '1/1.3"', iso: '125', flash: '1/2+0,7', full: false },
+      { inc: '+ 2/3 paso', f: 'f/1.8', shutter: '1/1.6"', iso: '160', flash: '1/2+0,3', full: false },
+      { inc: 'Paso entero', f: 'f/2', shutter: '1/2"', iso: '200', flash: '1/2', full: true },
+      { inc: '+ 1/3 paso', f: 'f/2.2', shutter: '1/2.5"', iso: '250', flash: '1/4+0,7', full: false },
+      { inc: '+ 2/3 paso', f: 'f/2.5', shutter: '1/3"', iso: '320', flash: '1/4+0,3', full: false },
+      { inc: 'Paso entero', f: 'f/2.8', shutter: '1/4"', iso: '400', flash: '1/4', full: true },
+      { inc: '+ 1/3 paso', f: 'f/3.2', shutter: '1/5"', iso: '500', flash: '1/8+0,7', full: false },
+      { inc: '+ 2/3 paso', f: 'f/3.5', shutter: '1/6"', iso: '640', flash: '1/8+0,3', full: false },
+      { inc: 'Paso entero', f: 'f/4', shutter: '1/8"', iso: '800', flash: '1/8', full: true },
+      { inc: '+ 1/3 paso', f: 'f/4.5', shutter: '1/10"', iso: '1000', flash: '1/16+0,7', full: false },
+      { inc: '+ 2/3 paso', f: 'f/5.0', shutter: '1/13"', iso: '1250', flash: '1/16+0,3', full: false },
+      { inc: 'Paso entero', f: 'f/5.6', shutter: '1/15"', iso: '1600', flash: '1/16', full: true },
+      { inc: '+ 1/3 paso', f: 'f/6.3', shutter: '1/20"', iso: '2000', flash: '1/32+0,7', full: false },
+      { inc: '+ 2/3 paso', f: 'f/7.1', shutter: '1/25"', iso: '2500', flash: '1/32+0,3', full: false },
+      { inc: 'Paso entero', f: 'f/8', shutter: '1/30"', iso: '3200', flash: '1/32', full: true },
+      { inc: '+ 1/3 paso', f: 'f/9', shutter: '1/40"', iso: '4000', flash: '1/64+0,7', full: false },
+      { inc: '+ 2/3 paso', f: 'f/10', shutter: '1/50"', iso: '5000', flash: '1/64+0,3', full: false },
+      { inc: 'Paso entero', f: 'f/11', shutter: '1/60"', iso: '6400', flash: '1/64', full: true },
+      { inc: '+ 1/3 paso', f: 'f/13', shutter: '1/80"', iso: '8000', flash: '1/128+0,7', full: false },
+      { inc: '+ 2/3 paso', f: 'f/14', shutter: '1/100"', iso: '10000', flash: '1/128+0,3', full: false },
+      { inc: 'Paso entero', f: 'f/16', shutter: '1/125"', iso: '12800', flash: '1/128', full: true },
+      { inc: '+ 1/3 paso', f: 'f/18', shutter: '1/160"', iso: '16000', flash: '1/256+0,7', full: false },
+      { inc: '+ 2/3 paso', f: 'f/20', shutter: '1/200"', iso: '20000', flash: '1/256+0,3', full: false },
+      { inc: 'Paso entero', f: 'f/22', shutter: '1/250"', iso: '25600', flash: '1/256', full: true }
+    ];
+
+    const LIGHT_ROLES = [
+      { id: 'main', name: 'Luz Principal (Key)', defaultRatioThirds: 0, pos: { x: 85, y: 105 } },
+      { id: 'secondary', name: 'Luz Secundaria', defaultRatioThirds: -3, pos: { x: 275, y: 105 } },
+      { id: 'fill', name: 'Luz de Relleno (Fill)', defaultRatioThirds: -6, pos: { x: 115, y: 128 } },
+      { id: 'rim', name: 'Luz de Contra / Perfil', defaultRatioThirds: 3, pos: { x: 255, y: 32 } }
+    ];
+
+    /* =========================================================================
+       3. RETOS PRÁCTICOS PROGRESIVOS
+       ========================================================================= */
+    const CHALLENGES = [
+      {
+        badge: 'FLASH DIRECTO',
+        title: '1. Retrato directo en estudio (NG 32 a 2m)',
+        story: 'Flash con Número Guía 32 colocado directo a 2 metros del modelo. Cámara en f/5.6, ISO 200 y velocidad 1/125s.',
+        mode: 'direct',
+        distText: '2 m',
+        gn: 32,
+        aperture: 'f/5.6',
+        iso: '200',
+        shutter: '1/125',
+        modifierLoss: 0,
+        setupAlert: 'Flash directo sin filtros. Velocidad 1/125s dentro de sincronización (1/200s).',
+        expectedF: 'f/16',
+        expectedFStops: '-3',
+        expectedIsoStops: '-1',
+        expectedPower: '1/16',
+        hint: 'NG 32 ÷ 2m = f/16. De f/16 a f/5.6 hay -3 pasos. De ISO 100 a ISO 200 hay -1 paso. Total: -4 pasos desde 1/1 = 1/16.',
+        explanation: [
+          '<strong>1. Base:</strong> NG 32 ÷ 2m = <strong>f/16</strong>.',
+          '<strong>2. Apertura:</strong> De f/16 a f/5.6 entran 3 pasos más de luz → <strong>-3 pasos</strong>.',
+          '<strong>3. ISO 200:</strong> 1 paso sobre ISO 100 → <strong>-1 paso</strong>.',
+          '<strong>Final:</strong> -4 pasos desde 1/1 = <strong>1/16</strong>.'
+        ]
+      },
+      {
+        badge: 'FLASH DIRECTO',
+        title: '2. Plano entero a 4 metros (NG 32)',
+        story: 'Te alejas a 4 metros en disparo directo con NG 32. Cámara configurada en f/4, ISO 100 y 1/160s.',
+        mode: 'direct',
+        distText: '4 m',
+        gn: 32,
+        aperture: 'f/4',
+        iso: '100',
+        shutter: '1/160',
+        modifierLoss: 0,
+        setupAlert: 'Flash directo a 4 metros. ISO 100 coincide con el ISO base del Número Guía.',
+        expectedF: 'f/8',
+        expectedFStops: '-2',
+        expectedIsoStops: '0',
+        expectedPower: '1/4',
+        hint: 'NG 32 ÷ 4m = f/8. De f/8 a f/4 son -2 pasos. ISO 100 = 0 pasos.',
+        explanation: [
+          '<strong>1. Base:</strong> NG 32 ÷ 4m = <strong>f/8</strong>.',
+          '<strong>2. Apertura:</strong> De f/8 a f/4 hay <strong>-2 pasos</strong> (f/5.6 y f/4).',
+          '<strong>3. ISO 100:</strong> Sin diferencia respecto a base (<strong>0 pasos</strong>).',
+          '<strong>Final:</strong> -2 pasos desde 1/1 = <strong>1/4</strong>.'
+        ]
+      },
+      {
+        badge: 'FLASH REBOTADO',
+        title: '3. Rebote en techo blanco (2m + 2m)',
+        story: 'Rebotas el flash (NG 32) al techo: 2m al techo y 2m al modelo (4m lineales). Cámara en f/2.8, ISO 200 y 1/125s.',
+        mode: 'bounce',
+        bounceLeg1: '2 m',
+        bounceLeg2: '2 m',
+        gn: 32,
+        aperture: 'f/2.8',
+        iso: '200',
+        shutter: '1/125',
+        modifierLoss: 0,
+        setupAlert: 'Rebote en techo: 4m lineales × 2 = 8 metros de distancia efectiva.',
+        expectedF: 'f/4',
+        expectedFStops: '-1',
+        expectedIsoStops: '-1',
+        expectedPower: '1/4',
+        hint: 'Distancia efectiva = (2m + 2m) × 2 = 8m. NG 32 ÷ 8m = f/4. De f/4 a f/2.8 (-1 paso) + ISO 200 (-1 paso) = -2 pasos.',
+        explanation: [
+          '<strong>1. Rebote (×2):</strong> 4m × 2 = 8m. NG 32 ÷ 8m = <strong>f/4</strong>.',
+          '<strong>2. Apertura:</strong> De f/4 a f/2.8 hay <strong>-1 paso</strong>.',
+          '<strong>3. ISO 200:</strong> Añade <strong>-1 paso</strong>.',
+          '<strong>Final:</strong> -2 pasos desde 1/1 = <strong>1/4</strong>.'
+        ]
+      },
+      {
+        badge: 'SOFTBOX -2 PASOS',
+        title: '4. Retrato suave con Softbox (-2 pasos)',
+        story: 'Ventana Softbox absorbe 2 pasos de luz. Flash NG 32 a 2m del modelo. Cámara en f/4, ISO 400 y 1/100s.',
+        mode: 'direct',
+        distText: '2 m',
+        gn: 32,
+        aperture: 'f/4',
+        iso: '400',
+        shutter: '1/100',
+        modifierLoss: 2,
+        setupAlert: 'Softbox colocado: resta 2 pasos de luz (compensa sumando +2 pasos al flash).',
+        expectedF: 'f/16',
+        expectedFStops: '-4',
+        expectedIsoStops: '-2',
+        expectedPower: '1/16',
+        hint: 'NG 32 ÷ 2m = f/16. De f/16 a f/4 (-4 pasos). ISO 400 (-2 pasos). Softbox (+2 pasos). Balance: -4 - 2 + 2 = -4 pasos.',
+        explanation: [
+          '<strong>1. Base:</strong> NG 32 ÷ 2m = <strong>f/16</strong>.',
+          '<strong>2. Apertura e ISO:</strong> De f/16 a f/4 (-4 pasos) + ISO 400 (-2 pasos) = -6 pasos.',
+          '<strong>3. Softbox:</strong> Absorbe 2 pasos (+2 al flash) → -6 + 2 = -4 pasos.',
+          '<strong>Final:</strong> -4 pasos desde 1/1 = <strong>1/16</strong>.'
+        ]
+      },
+      {
+        badge: 'FILTRO GEL CTO',
+        title: '5. Luz cálida con Gel CTO (-1 paso)',
+        story: 'Filtro naranja CTO resta 1 paso de luz. Flash NG 32 directo a 4m, cámara en f/5.6, ISO 200 y 1/125s.',
+        mode: 'direct',
+        distText: '4 m',
+        gn: 32,
+        aperture: 'f/5.6',
+        iso: '200',
+        shutter: '1/125',
+        modifierLoss: 1,
+        setupAlert: 'Filtro CTO instalado: resta 1 paso de potencia luminosa.',
+        expectedF: 'f/8',
+        expectedFStops: '-1',
+        expectedIsoStops: '-1',
+        expectedPower: '1/2',
+        hint: 'NG 32 ÷ 4m = f/8. De f/8 a f/5.6 (-1). ISO 200 (-1). Filtro CTO (+1). Balance: -1 - 1 + 1 = -1 paso.',
+        explanation: [
+          '<strong>1. Base:</strong> NG 32 ÷ 4m = <strong>f/8</strong>.',
+          '<strong>2. Apertura e ISO:</strong> De f/8 a f/5.6 (-1) y ISO 200 (-1) = -2 pasos.',
+          '<strong>3. Filtro CTO:</strong> Absorbe 1 paso (+1 al flash) → -2 + 1 = -1 paso.',
+          '<strong>Final:</strong> -1 paso desde 1/1 = <strong>1/2</strong>.'
+        ]
+      },
+      {
+        badge: 'VELOCIDAD DE SINCRO',
+        title: '6. Subir velocidad a 1/200s (límite sincro)',
+        story: 'Subes la velocidad a 1/200s para oscurecer el fondo sin superar la sincronización. Flash NG 32 a 2m, f/8, ISO 100.',
+        mode: 'direct',
+        distText: '2 m',
+        gn: 32,
+        aperture: 'f/8',
+        iso: '100',
+        shutter: '1/200',
+        modifierLoss: 0,
+        setupAlert: 'Velocidad 1/200s: dentro de sincronización (0 pasos de efecto sobre el flash).',
+        expectedF: 'f/16',
+        expectedFStops: '-2',
+        expectedIsoStops: '0',
+        expectedPower: '1/4',
+        hint: 'Mientras no superes 1/200s, la velocidad NO afecta al flash. NG 32 ÷ 2m = f/16 → f/8 (-2 pasos).',
+        explanation: [
+          '<strong>1. Base:</strong> NG 32 ÷ 2m = <strong>f/16</strong>.',
+          '<strong>2. Apertura:</strong> De f/16 a f/8 hay <strong>-2 pasos</strong>.',
+          '<strong>3. Velocidad 1/200s:</strong> Al no superar la sincro máx., no modifica el flash.',
+          '<strong>Final:</strong> -2 pasos desde 1/1 = <strong>1/4</strong>.'
+        ]
+      },
+      {
+        badge: 'ALTA VELOCIDAD HSS',
+        title: '7. Exterior a contraluz a 1/400s (+1 HSS)',
+        story: 'Disparas a 1/400s (1 paso por encima de la sincro máx. de 1/200s). Flash NG 32 a 2m, f/5.6 e ISO 200.',
+        mode: 'direct',
+        distText: '2 m',
+        gn: 32,
+        aperture: 'f/5.6',
+        iso: '200',
+        shutter: '1/400',
+        modifierLoss: 0,
+        setupAlert: '1/400s supera en 1 paso la sincro máx. (1/200s): exige subir +1 paso al flash.',
+        expectedF: 'f/16',
+        expectedFStops: '-3',
+        expectedIsoStops: '-1',
+        expectedPower: '1/8',
+        hint: 'NG 32 ÷ 2m = f/16 → f/5.6 (-3). ISO 200 (-1). Superar sincro en 1 paso (+1). Total: -3 - 1 + 1 = -3 pasos.',
+        explanation: [
+          '<strong>1. Base y Cámara:</strong> f/16 a f/5.6 (-3) + ISO 200 (-1) = -4 pasos.',
+          '<strong>2. Sincronización HSS:</strong> Al pasar de 1/200s a 1/400s (+1 paso), debes subir +1 paso al flash.',
+          '<strong>Final:</strong> -4 + 1 = -3 pasos desde 1/1 = <strong>1/8</strong>.'
+        ]
+      },
+      {
+        badge: 'DESAFÍO FINAL',
+        title: '8. Flash NG 48 rebotado + Cúpula (-1 paso)',
+        story: 'Flash NG 48 rebotado (1.5m + 1.5m = 3m lineales) con cúpula difusora (-1 paso). Cámara en f/4, ISO 400, 1/125s.',
+        mode: 'bounce',
+        bounceLeg1: '1.5 m',
+        bounceLeg2: '1.5 m',
+        gn: 48,
+        aperture: 'f/4',
+        iso: '400',
+        shutter: '1/125',
+        modifierLoss: 1,
+        setupAlert: 'Rebote (3m × 2 = 6m efectivos) + difusor que absorbe 1 paso.',
+        expectedF: 'f/8',
+        expectedFStops: '-2',
+        expectedIsoStops: '-2',
+        expectedPower: '1/8',
+        hint: 'Distancia efectiva = 6m. NG 48 ÷ 6m = f/8. De f/8 a f/4 (-2). ISO 400 (-2). Difusor (+1). Total: -2 - 2 + 1 = -3 pasos.',
+        explanation: [
+          '<strong>1. Rebote (×2):</strong> 3m × 2 = 6m. NG 48 ÷ 6m = <strong>f/8</strong>.',
+          '<strong>2. Apertura e ISO:</strong> f/8 a f/4 (-2) + ISO 400 (-2) = -4 pasos.',
+          '<strong>3. Difusor:</strong> Quita 1 paso (+1 al flash) → -4 + 1 = -3 pasos.',
+          '<strong>Final:</strong> -3 pasos desde 1/1 = <strong>1/8</strong>.'
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       4. ESTADO Y UTILIDADES MÓVILES
+       ========================================================================= */
+    const state = {
+      idx: 0,
+      points: 0,
+      hits: 0,
+      streak: 0,
+      selectedPower: null,
+      answered: false
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('appToast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function announce(msg) {
+      const el = document.getElementById('srLive');
+      el.textContent = '';
+      setTimeout(() => { el.textContent = msg; }, 40);
+    }
+
+    function triggerFlashVisual() {
+      sound.flashPop();
+      const overlay = document.getElementById('flashBurstOverlay');
+      overlay.classList.remove('animate-flash-burst');
+      void overlay.offsetWidth;
+      overlay.classList.add('animate-flash-burst');
+    }
+
+    /* =========================================================================
+       5. COMPARTIR FÁCILMENTE EN MÓVIL (WEB SHARE API + FALLBACK PORTAPAPELES)
+       ========================================================================= */
+    async function shareMobileApp() {
+      sound.click();
+      const shareData = {
+        title: 'FlashMaster App — Escuela de Fotografía',
+        text: 'Practica el cálculo de Número Guía, distancia, rebotes y potencia de flash con esta app interactiva de clase:',
+        url: window.location.href
+      };
+
+      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+        try {
+          await navigator.share(shareData);
+          showToast('✅ ¡Enlace compartido!');
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+
+      // Fallback fiable para iFrame / escritorio / navegadores sin Web Share
+      const copyText = `${shareData.text} ${shareData.url}`;
+      const temp = document.createElement('textarea');
+      temp.value = copyText;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 Enlace copiado. ¡Pégalo en WhatsApp o correo!');
+      } catch (e) {
+        showToast('📲 Guarda esta página en tu pantalla de inicio');
+      }
+      document.body.removeChild(temp);
+    }
+
+    /* =========================================================================
+       6. RENDERIZADO DE RETOS EN MÓVIL
+       ========================================================================= */
+    function renderChallenge() {
+      const ch = CHALLENGES[state.idx];
+      state.selectedPower = null;
+      state.answered = false;
+
+      document.getElementById('txtChallengeNum').textContent = `RETO ${state.idx + 1} / ${CHALLENGES.length}`;
+      document.getElementById('txtChallengeBadge').textContent = ch.badge;
+      document.getElementById('progressBar').style.width = `${((state.idx + 1) / CHALLENGES.length) * 100}%`;
+
+      const ceiling = document.getElementById('svgCeiling');
+      const directRay = document.getElementById('svgDirectRay');
+      const bounceRay = document.getElementById('svgBounceRay');
+      const modGroup = document.getElementById('svgModifier');
+
+      if (ch.mode === 'bounce') {
+        document.getElementById('txtDiagramType').textContent = 'Rebote (×2 dist.)';
+        ceiling.classList.remove('hidden');
+        bounceRay.classList.remove('hidden');
+        directRay.classList.add('hidden');
+        document.getElementById('svgBounceLeg1').textContent = ch.bounceLeg1;
+        document.getElementById('svgBounceLeg2').textContent = ch.bounceLeg2;
+      } else {
+        document.getElementById('txtDiagramType').textContent = 'Haz Directo';
+        ceiling.classList.add('hidden');
+        bounceRay.classList.add('hidden');
+        directRay.classList.remove('hidden');
+        document.getElementById('svgDirectDistText').textContent = ch.distText;
+      }
+
+      if (ch.modifierLoss > 0) {
+        modGroup.classList.remove('hidden');
+        document.getElementById('svgModLabel').textContent = `-${ch.modifierLoss} PASO${ch.modifierLoss > 1 ? 'S' : ''}`;
+      } else {
+        modGroup.classList.add('hidden');
+      }
+
+      document.getElementById('boxSetupAlert').textContent = ch.setupAlert;
+      document.getElementById('lcdGn').textContent = `NG ${ch.gn}`;
+      document.getElementById('lcdAperture').textContent = ch.aperture;
+      document.getElementById('lcdIso').textContent = ch.iso;
+      document.getElementById('lcdShutter').textContent = ch.shutter;
+
+      document.getElementById('txtScenarioTitle').textContent = ch.title;
+      document.getElementById('txtScenarioStory').textContent = ch.story;
+
+      const selF = document.getElementById('selCalcAperture');
+      const selFStops = document.getElementById('selApertureStops');
+      const selIsoStops = document.getElementById('selIsoStops');
+      selF.value = '';
+      selFStops.value = '';
+      selIsoStops.value = '';
+      selF.disabled = false;
+      selFStops.disabled = false;
+      selIsoStops.disabled = false;
+
+      const grid = document.getElementById('powerSelectorGrid');
+      grid.innerHTML = POWER_STEPS.map(p => `
+        <button type="button" role="radio" aria-checked="false" data-power="${p}" class="power-btn py-3 rounded-xl border-2 border-neutral-300 bg-white active:scale-95 font-mono font-black text-base text-neutral-950 transition cursor-pointer">
+          ${p}
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.power-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.answered) return;
+          sound.click();
+          state.selectedPower = btn.dataset.power;
+          grid.querySelectorAll('.power-btn').forEach(b => {
+            const active = b.dataset.power === state.selectedPower;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.className = active
+              ? 'power-btn py-3 rounded-xl border-2 border-neutral-950 bg-brand-yellow text-neutral-950 font-mono font-black text-base shadow-xs cursor-pointer'
+              : 'power-btn py-3 rounded-xl border-2 border-neutral-300 bg-white font-mono font-black text-base text-neutral-950 transition cursor-pointer';
+          });
+        });
+      });
+
+      document.getElementById('btnVerifyChallenge').classList.remove('hidden');
+      const btnNext = document.getElementById('btnNextChallenge');
+      btnNext.classList.add('hidden');
+      btnNext.textContent = state.idx === CHALLENGES.length - 1 ? 'Ver Resultado Final →' : 'Siguiente Reto →';
+
+      document.getElementById('hintBox').classList.add('hidden');
+      document.getElementById('feedbackBox').classList.add('hidden');
+    }
+
+    function verifyChallenge() {
+      if (state.answered) return;
+
+      const ch = CHALLENGES[state.idx];
+      const valF = document.getElementById('selCalcAperture').value;
+      const valFStops = document.getElementById('selApertureStops').value;
+      const valIsoStops = document.getElementById('selIsoStops').value;
+      const valPower = state.selectedPower;
+
+      const fb = document.getElementById('feedbackBox');
+      fb.classList.remove('hidden');
+
+      if (!valF || !valFStops || !valIsoStops || !valPower) {
+        sound.err();
+        fb.className = 'rounded-2xl p-4 border-2 border-amber-400 bg-amber-50 text-amber-950 space-y-1 animate-slide-up';
+        document.getElementById('fbEmoji').textContent = '⚠️';
+        document.getElementById('fbHeading').textContent = 'Completa los 4 pasos primero';
+        document.getElementById('fbHeading').className = 'text-base font-black text-amber-950';
+        document.getElementById('fbBreakdown').innerHTML = '<p>Elige la apertura base (1), pasos de apertura (2), pasos de ISO (3) y toca la potencia final del flash (4).</p>';
+        fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      state.answered = true;
+      triggerFlashVisual();
+
+      document.getElementById('selCalcAperture').disabled = true;
+      document.getElementById('selApertureStops').disabled = true;
+      document.getElementById('selIsoStops').disabled = true;
+
+      const step1Ok = valF === ch.expectedF;
+      const step2Ok = valFStops === ch.expectedFStops;
+      const step3Ok = valIsoStops === ch.expectedIsoStops;
+      const step4Ok = valPower === ch.expectedPower;
+      const allOk = step1Ok && step2Ok && step3Ok && step4Ok;
+
+      document.querySelectorAll('.power-btn').forEach(btn => {
+        btn.disabled = true;
+        const p = btn.dataset.power;
+        if (p === ch.expectedPower) {
+          btn.className = 'power-btn py-3 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-mono font-black text-base';
+        } else if (p === valPower && !step4Ok) {
+          btn.className = 'power-btn py-3 rounded-xl border-2 border-brand-yellow bg-amber-100 text-neutral-950 font-mono font-black text-base';
+        } else {
+          btn.className = 'power-btn py-3 rounded-xl border-2 border-neutral-200 bg-neutral-50 text-neutral-400 font-mono font-bold text-base';
+        }
+      });
+
+      if (allOk) {
+        sound.ok();
+        state.streak++;
+        const bonus = state.streak >= 3 ? 25 : 0;
+        state.points += 100 + bonus;
+        state.hits++;
+
+        fb.className = 'rounded-2xl p-4 border-2 border-emerald-500 bg-emerald-50 space-y-2.5 animate-slide-up';
+        document.getElementById('fbEmoji').textContent = '✅';
+        document.getElementById('fbHeading').textContent = `¡Exposición Exacta! (+${100 + bonus} pts)`;
+        document.getElementById('fbHeading').className = 'text-base font-black text-emerald-950';
+      } else {
+        sound.err();
+        state.streak = 0;
+        if (step4Ok) state.points += 40;
+
+        fb.className = 'rounded-2xl p-4 border-2 border-brand-yellow bg-amber-50 space-y-2.5 animate-slide-up';
+        document.getElementById('fbEmoji').textContent = '📸';
+        document.getElementById('fbHeading').textContent = step4Ok
+          ? 'Potencia correcta, revisa un paso intermedio'
+          : `Potencia correcta: ${ch.expectedPower}`;
+        document.getElementById('fbHeading').className = 'text-base font-black text-neutral-950';
+      }
+
+      document.getElementById('fbBreakdown').innerHTML = `
+        <div class="grid grid-cols-2 gap-1.5 font-mono text-xs pb-1">
+          <div class="p-1.5 rounded-lg ${step1Ok ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-200 text-neutral-950'} font-bold">1. Base: ${ch.expectedF} ${step1Ok ? '✓' : '✗'}</div>
+          <div class="p-1.5 rounded-lg ${step2Ok ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-200 text-neutral-950'} font-bold">2. Dif f/: ${ch.expectedFStops} ${step2Ok ? '✓' : '✗'}</div>
+          <div class="p-1.5 rounded-lg ${step3Ok ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-200 text-neutral-950'} font-bold">3. ISO: ${ch.expectedIsoStops} ${step3Ok ? '✓' : '✗'}</div>
+          <div class="p-1.5 rounded-lg ${step4Ok ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-200 text-neutral-950'} font-bold">4. Flash: ${ch.expectedPower} ${step4Ok ? '✓' : '✗'}</div>
+        </div>
+        ${ch.explanation.map(line => `<p>${line}</p>`).join('')}
+      `;
+
+      document.getElementById('txtPoints').textContent = state.points;
+      document.getElementById('txtStreak').textContent = `Racha: ${state.streak} 🔥`;
+
+      document.getElementById('btnVerifyChallenge').classList.add('hidden');
+      const btnNext = document.getElementById('btnNextChallenge');
+      btnNext.classList.remove('hidden');
+      fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      announce(allOk ? 'Exposición exacta' : `La potencia correcta era ${ch.expectedPower}`);
+    }
+
+    /* =========================================================================
+       7. CALCULADORA DE PLATÓ EN TIEMPO REAL
+       ========================================================================= */
+    function updateSandbox() {
+      const gn = parseFloat(document.getElementById('sbGn').value);
+      const mode = document.getElementById('sbMode').value;
+      const rawDist = parseFloat(document.getElementById('sbDist').value);
+      const modLoss = parseInt(document.getElementById('sbModifier').value, 10);
+      const camF = parseFloat(document.getElementById('sbAperture').value);
+      const camIso = parseInt(document.getElementById('sbIso').value, 10);
+      const shutterExtra = parseInt(document.getElementById('sbShutter').value, 10);
+
+      document.getElementById('sbDistVal').textContent = `${rawDist.toFixed(1)} m`;
+
+      const effDist = mode === 'bounce' ? rawDist * 2 : rawDist;
+      const rawBaseF = gn / effDist;
+
+      let closestF = FULL_STOPS_F[0];
+      let minDiff = Math.abs(Math.log2(rawBaseF) - Math.log2(closestF));
+      FULL_STOPS_F.forEach(f => {
+        const diff = Math.abs(Math.log2(rawBaseF) - Math.log2(f));
+        if (diff < minDiff) {
+          minDiff = diff;
+          closestF = f;
+        }
+      });
+
+      const idxBaseF = FULL_STOPS_F.indexOf(closestF);
+      const idxCamF = FULL_STOPS_F.indexOf(camF);
+      const fStopsDiff = idxCamF - idxBaseF;
+      const isoStopsDiff = -Math.round(Math.log2(camIso / 100));
+      const extraStops = modLoss + shutterExtra;
+      const totalStopsFromFull = fStopsDiff + isoStopsDiff + extraStops;
+
+      document.getElementById('sbResEffDist').textContent = `${effDist.toFixed(1)} m`;
+      document.getElementById('sbResBaseF').textContent = `f/${closestF}`;
+      document.getElementById('sbResBalance').textContent = `${totalStopsFromFull > 0 ? '+' : ''}${totalStopsFromFull} pasos`;
+
+      const badge = document.getElementById('sbStatusBadge');
+      const finalEl = document.getElementById('sbFinalPower');
+      const noteEl = document.getElementById('sbFinalNote');
+
+      if (totalStopsFromFull > 0) {
+        badge.className = 'px-2 py-0.5 rounded bg-red-500/20 text-red-300 font-mono text-[11px] font-bold';
+        badge.textContent = 'FALTA LUZ';
+        finalEl.textContent = '1/1 Máx';
+        noteEl.textContent = `Faltan ${totalStopsFromFull} paso(s): acerca el flash o sube ISO.`;
+      } else if (totalStopsFromFull < -8) {
+        badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[11px] font-bold';
+        badge.textContent = 'EXCESO LUZ';
+        finalEl.textContent = '1/256 Mín';
+        noteEl.textContent = 'Demasiada potencia: aleja el flash o cierra f/.';
+      } else {
+        badge.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold';
+        badge.textContent = 'ÓPTIMA';
+        finalEl.textContent = POWER_STEPS[Math.abs(totalStopsFromFull)];
+        noteEl.textContent = `Ajuste equilibrado (${totalStopsFromFull} pasos desde 1/1).`;
+      }
+    }
+
+    /* =========================================================================
+       7. CALCULADORA MULTILUZ DE PLATÓ EN TIEMPO REAL (HASTA 4 LUCES + TERCIOS)
+       ========================================================================= */
+    const studioState = {
+      apertureIdx: 12, // f/5.6
+      isoIdx: 3,       // ISO 200
+      shutterId: '1_125',
+      lights: [
+        { uid: 1, roleIdx: 0, gn: 32, mode: 'direct', dist: 2.0, modLoss: 0, ratioThirds: 0 }
+      ],
+      nextUid: 2
+    };
+
+    function initStudioControls() {
+      const selAp = document.getElementById('sbAperture');
+      selAp.innerHTML = APERTURE_THIRDS.map(a =>
+        `<option value="${a.idx}" ${a.idx === studioState.apertureIdx ? 'selected' : ''}>${a.label}</option>`
+      ).join('');
+
+      const selIso = document.getElementById('sbIso');
+      selIso.innerHTML = ISO_THIRDS.map(i =>
+        `<option value="${i.idx}" ${i.idx === studioState.isoIdx ? 'selected' : ''}>${i.label}</option>`
+      ).join('');
+
+      renderShutterScrollList();
+      renderStudioLights();
+      recalculateStudioScheme();
+    }
+
+    function renderShutterScrollList() {
+      const container = document.getElementById('sbShutterScroll');
+      container.innerHTML = SHUTTER_OPTIONS.map(s => {
+        const isSelected = s.id === studioState.shutterId;
+        return `
+          <button type="button" role="option" aria-selected="${isSelected}" data-shutter="${s.id}"
+            class="w-full px-3 py-2 flex items-center justify-between text-left transition cursor-pointer ${
+              isSelected ? 'bg-neutral-950 text-white font-black' : 'bg-white hover:bg-neutral-100 text-neutral-900 font-semibold'
+            }">
+            <span class="font-mono text-sm">${s.label}</span>
+            <span class="text-[11px] font-mono ${isSelected ? 'text-brand-yellow' : 'text-neutral-500'}">${s.tag}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button[data-shutter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sound.click();
+          studioState.shutterId = btn.dataset.shutter;
+          renderShutterScrollList();
+          recalculateStudioScheme();
+        });
+      });
+    }
+
+    function addStudioLight() {
+      if (studioState.lights.length >= 4) {
+        showToast('Máximo 4 unidades de flash en el esquema');
+        return;
+      }
+      sound.click();
+      const usedRoleIndices = studioState.lights.map(l => l.roleIdx);
+      let nextRoleIdx = 0;
+      for (let i = 0; i < LIGHT_ROLES.length; i++) {
+        if (!usedRoleIndices.includes(i)) {
+          nextRoleIdx = i;
+          break;
+        }
+      }
+      const role = LIGHT_ROLES[nextRoleIdx];
+      studioState.lights.push({
+        uid: studioState.nextUid++,
+        roleIdx: nextRoleIdx,
+        gn: 32,
+        mode: 'direct',
+        dist: 2.0,
+        modLoss: 0,
+        ratioThirds: role.defaultRatioThirds
+      });
+      renderStudioLights();
+      recalculateStudioScheme();
+      showToast(`+ ${role.name} añadida al esquema`);
+    }
+
+    function removeStudioLight(uid) {
+      if (studioState.lights.length <= 1) return;
+      sound.click();
+      studioState.lights = studioState.lights.filter(l => l.uid !== uid);
+      renderStudioLights();
+      recalculateStudioScheme();
+    }
+
+    function renderStudioLights() {
+      const container = document.getElementById('lightsContainer');
+      const count = studioState.lights.length;
+      document.getElementById('txtLightCounter').textContent = `${count}/4`;
+      document.getElementById('sbActiveCountBadge').textContent = `${count} ${count === 1 ? 'LUZ ACTIVA' : 'LUCES ACTIVAS'}`;
+
+      const btnAdd = document.getElementById('btnAddLight');
+      btnAdd.disabled = count >= 4;
+      btnAdd.classList.toggle('opacity-40', count >= 4);
+
+      container.innerHTML = studioState.lights.map((light, index) => {
+        const role = LIGHT_ROLES[light.roleIdx];
+        const isPrimary = index === 0;
+        return `
+          <article class="bg-white rounded-2xl p-4 border-2 ${isPrimary ? 'border-neutral-950' : 'border-neutral-200'} space-y-3 shadow-2xs" data-light-uid="${light.uid}">
+            <div class="flex items-center justify-between gap-2 border-b border-neutral-100 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg ${isPrimary ? 'bg-brand-yellow text-neutral-950' : 'bg-neutral-950 text-white'} font-mono font-black text-xs flex items-center justify-center">
+                  L${index + 1}
+                </span>
+                <select data-field="roleIdx" data-uid="${light.uid}" class="font-black text-sm text-neutral-950 bg-transparent focus:outline-none cursor-pointer">
+                  ${LIGHT_ROLES.map((r, rIdx) => `<option value="${rIdx}" ${rIdx === light.roleIdx ? 'selected' : ''}>${r.name}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span id="lightPowerOut_${light.uid}" class="px-2.5 py-1 rounded-lg bg-neutral-950 text-brand-yellow font-mono font-black text-sm">
+                  1/16
+                </span>
+                ${!isPrimary ? `
+                  <button type="button" data-remove-uid="${light.uid}" class="w-7 h-7 rounded-lg border border-neutral-300 text-neutral-600 hover:text-neutral-950 hover:border-brand-yellow flex items-center justify-center cursor-pointer" aria-label="Eliminar luz">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Sub-barra de diagnóstico de esta unidad -->
+            <div id="lightDiag_${light.uid}" class="text-[11px] font-mono bg-neutral-50 border border-neutral-200 rounded-xl px-3 py-1.5 text-neutral-700 flex items-center justify-between">
+              <span>Base f/16 · Dist. efec. 2.0m</span>
+              <span class="font-bold text-neutral-950">Óptima</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[11px] font-mono font-bold text-neutral-600 block mb-1">Número Guía</label>
+                <select data-field="gn" data-uid="${light.uid}" class="w-full p-2 rounded-xl border border-neutral-300 bg-white font-mono font-bold text-xs">
+                  <option value="24" ${light.gn === 24 ? 'selected' : ''}>NG 24</option>
+                  <option value="32" ${light.gn === 32 ? 'selected' : ''}>NG 32 (Estándar)</option>
+                  <option value="45" ${light.gn === 45 ? 'selected' : ''}>NG 45</option>
+                  <option value="60" ${light.gn === 60 ? 'selected' : ''}>NG 60</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-mono font-bold text-neutral-600 block mb-1">Tipo de Luz</label>
+                <select data-field="mode" data-uid="${light.uid}" class="w-full p-2 rounded-xl border border-neutral-300 bg-white font-mono font-bold text-xs">
+                  <option value="direct" ${light.mode === 'direct' ? 'selected' : ''}>Directo (×1)</option>
+                  <option value="bounce" ${light.mode === 'bounce' ? 'selected' : ''}>Rebotado (×2)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-mono font-bold text-neutral-600 block mb-1">Modificador / Filtro</label>
+                <select data-field="modLoss" data-uid="${light.uid}" class="w-full p-2 rounded-xl border border-neutral-300 bg-white font-mono font-bold text-xs">
+                  <option value="0" ${light.modLoss === 0 ? 'selected' : ''}>Sin modificador (0)</option>
+                  <option value="1" ${light.modLoss === 1 ? 'selected' : ''}>Difusor (-1 paso)</option>
+                  <option value="2" ${light.modLoss === 2 ? 'selected' : ''}>Softbox (-2 pasos)</option>
+                  <option value="3" ${light.modLoss === 3 ? 'selected' : ''}>Gel / Grid (-3 pasos)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-mono font-bold text-neutral-600 block mb-1">Ratio vs Cámara</label>
+                <select data-field="ratioThirds" data-uid="${light.uid}" class="w-full p-2 rounded-xl border border-neutral-300 bg-white font-mono font-bold text-xs">
+                  <option value="6" ${light.ratioThirds === 6 ? 'selected' : ''}>+2 pasos (Sobreexponer)</option>
+                  <option value="3" ${light.ratioThirds === 3 ? 'selected' : ''}>+1 paso (Contra fuerte)</option>
+                  <option value="2" ${light.ratioThirds === 2 ? 'selected' : ''}>+2/3 paso</option>
+                  <option value="1" ${light.ratioThirds === 1 ? 'selected' : ''}>+1/3 paso</option>
+                  <option value="0" ${light.ratioThirds === 0 ? 'selected' : ''}>0 (Exposición base f/)</option>
+                  <option value="-1" ${light.ratioThirds === -1 ? 'selected' : ''}>-1/3 paso</option>
+                  <option value="-2" ${light.ratioThirds === -2 ? 'selected' : ''}>-2/3 paso</option>
+                  <option value="-3" ${light.ratioThirds === -3 ? 'selected' : ''}>-1 paso (Secundaria 1:2)</option>
+                  <option value="-6" ${light.ratioThirds === -6 ? 'selected' : ''}>-2 pasos (Relleno 1:4)</option>
+                  <option value="-9" ${light.ratioThirds === -9 ? 'selected' : ''}>-3 pasos (Relleno suave)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <div class="flex justify-between text-[11px] font-mono font-bold mb-1">
+                <span class="text-neutral-600">Distancia lineal al sujeto</span>
+                <span id="lightDistLbl_${light.uid}" class="px-1.5 py-0.5 rounded bg-amber-100 text-neutral-950">${light.dist.toFixed(1)} m</span>
+              </div>
+              <input type="range" min="1" max="8" step="0.5" value="${light.dist}" data-field="dist" data-uid="${light.uid}" class="w-full h-2 accent-brand-yellow cursor-pointer" />
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Vincular eventos de cada luz
+      container.querySelectorAll('[data-field]').forEach(el => {
+        el.addEventListener('input', (e) => {
+          const uid = parseInt(e.target.dataset.uid, 10);
+          const field = e.target.dataset.field;
+          const light = studioState.lights.find(l => l.uid === uid);
+          if (!light) return;
+
+          if (field === 'mode') {
+            light.mode = e.target.value;
+          } else if (field === 'dist') {
+            light.dist = parseFloat(e.target.value);
+          } else {
+            light[field] = parseInt(e.target.value, 10);
+          }
+
+          if (field === 'roleIdx') {
+            renderStudioLights();
+          }
+          recalculateStudioScheme();
+        });
+      });
+
+      container.querySelectorAll('[data-remove-uid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          removeStudioLight(parseInt(btn.dataset.removeUid, 10));
+        });
+      });
+    }
+
+    function recalculateStudioScheme() {
+      const camApObj = APERTURE_THIRDS[studioState.apertureIdx];
+      const camIsoObj = ISO_THIRDS[studioState.isoIdx];
+      const shutterObj = SHUTTER_OPTIONS.find(s => s.id === studioState.shutterId) || SHUTTER_OPTIONS[8];
+
+      // Actualizar HUD superior
+      document.getElementById('sbHudAperture').textContent = `f/${camApObj.val}`;
+      document.getElementById('sbHudIso').textContent = `ISO ${camIsoObj.val}`;
+      document.getElementById('sbHudShutter').textContent = shutterObj.label;
+      document.getElementById('sbShutterSyncTag').textContent = shutterObj.tag;
+
+      const svgLayer = document.getElementById('svgLightsLayer');
+      let svgMarkup = '';
+
+      studioState.lights.forEach((light, idx) => {
+        const effDist = light.mode === 'bounce' ? light.dist * 2 : light.dist;
+        const rawBaseF = light.gn / effDist;
+
+        // Buscar índice de apertura más cercano en tercios
+        let closestAp = APERTURE_THIRDS[0];
+        let minDiff = Math.abs(Math.log2(rawBaseF) - Math.log2(closestAp.val));
+        APERTURE_THIRDS.forEach(a => {
+          const diff = Math.abs(Math.log2(rawBaseF) - Math.log2(a.val));
+          if (diff < minDiff) {
+            minDiff = diff;
+            closestAp = a;
+          }
+        });
+
+        // Cálculo en tercios de paso:
+        // 1) Diferencia entre f/ de cámara y f/ base del flash (en tercios)
+        const apDiffThirds = camApObj.idx - closestAp.idx;
+        // 2) Diferencia de ISO respecto a ISO 100 (cada índice es +1/3 paso de ISO -> resta 1/3 al flash)
+        const isoDiffThirds = -camIsoObj.idx;
+        // 3) Pérdida por modificador (pasos completos * 3) + HSS (en tercios) + Ratio deseado de esa luz
+        const extraThirds = (light.modLoss * 3) + shutterObj.hssThirds + light.ratioThirds;
+
+        const totalThirdsFromFull = apDiffThirds + isoDiffThirds + extraThirds;
+
+        const outBadge = document.getElementById(`lightPowerOut_${light.uid}`);
+        const diagBox = document.getElementById(`lightDiag_${light.uid}`);
+        const distLbl = document.getElementById(`lightDistLbl_${light.uid}`);
+        if (distLbl) distLbl.textContent = `${light.dist.toFixed(1)} m`;
+
+        let powerLabel = '';
+        let statusText = '';
+
+        if (totalThirdsFromFull > 0) {
+          powerLabel = '1/1+';
+          statusText = `<span class="text-amber-800 font-bold">Falta +${(totalThirdsFromFull / 3).toFixed(1)} pasos</span>`;
+          if (outBadge) outBadge.className = 'px-2.5 py-1 rounded-lg bg-brand-yellow text-neutral-950 font-mono font-black text-sm';
+        } else if (totalThirdsFromFull < -24) {
+          powerLabel = '1/256-';
+          statusText = `<span class="text-amber-700 font-bold">Exceso luz</span>`;
+          if (outBadge) outBadge.className = 'px-2.5 py-1 rounded-lg bg-amber-500 text-neutral-950 font-mono font-black text-sm';
+        } else {
+          powerLabel = FLASH_POWER_THIRDS[Math.abs(totalThirdsFromFull)];
+          statusText = `<span class="text-emerald-700 font-bold">Óptima</span>`;
+          if (outBadge) outBadge.className = 'px-2.5 py-1 rounded-lg bg-neutral-950 text-brand-yellow font-mono font-black text-sm';
+        }
+
+        if (outBadge) outBadge.textContent = powerLabel;
+        if (diagBox) {
+          diagBox.innerHTML = `
+            <span>Base f/${closestAp.val} · Efec. ${effDist.toFixed(1)}m</span>
+            ${statusText}
+          `;
+        }
+
+        // Dibujar unidad en el diagrama cenital SVG
+        const role = LIGHT_ROLES[light.roleIdx];
+        const lx = role.pos.x;
+        const ly = role.pos.y;
+        const isPrimary = idx === 0;
+        svgMarkup += `
+          <g>
+            <line x1="${lx}" y1="${ly}" x2="180" y2="68" stroke="${isPrimary ? '#feb000' : '#FFFFFF'}" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85" />
+            <circle cx="${lx}" cy="${ly}" r="13" fill="${isPrimary ? '#feb000' : '#18181B'}" stroke="#FFFFFF" stroke-width="1.5" />
+            <text x="${lx}" y="${ly + 3}" text-anchor="middle" fill="${isPrimary ? '#111111' : '#FFFFFF'}" font-size="8" font-family="JetBrains Mono" font-weight="bold">L${idx + 1}</text>
+            <rect x="${lx - 26}" y="${ly + 15}" width="52" height="13" rx="3" fill="#09090B" stroke="#3F3F46" stroke-width="1" />
+            <text x="${lx}" y="${ly + 24}" text-anchor="middle" fill="${isPrimary ? '#feb000' : '#E4E4E7'}" font-size="8" font-family="JetBrains Mono" font-weight="bold">${powerLabel}</text>
+          </g>
+        `;
+      });
+
+      svgLayer.innerHTML = svgMarkup;
+    }
+
+    /* =========================================================================
+       8. TABLA DE REFERENCIA Y NAVEGACIÓN INFERIOR MÓVIL
+       ========================================================================= */
+    function renderTable(onlyFull = false) {
+      const tbody = document.getElementById('referenceTableBody');
+      const rows = onlyFull ? PDF_TABLE_ROWS.filter(r => r.full) : PDF_TABLE_ROWS;
+      tbody.innerHTML = rows.map(row => `
+        <tr class="${row.full ? 'bg-amber-50/90 font-bold text-neutral-950' : 'bg-white text-neutral-600'}">
+          <td class="p-2 ${row.full ? 'text-neutral-950' : ''}">${row.inc}</td>
+          <td class="p-2">${row.f}</td>
+          <td class="p-2">${row.shutter}</td>
+          <td class="p-2">${row.iso}</td>
+          <td class="p-2 ${row.full ? 'text-neutral-950 font-black' : ''}">${row.flash}</td>
+        </tr>
+      `).join('');
+    }
+
+    function switchTab(tabName) {
+      sound.click();
+      ['viewRetos', 'viewCalculadora', 'viewTabla', 'viewGuia', 'viewSummary'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+
+      const targetMap = {
+        retos: state.idx >= CHALLENGES.length ? 'viewSummary' : 'viewRetos',
+        calculadora: 'viewCalculadora',
+        tabla: 'viewTabla',
+        guia: 'viewGuia'
+      };
+      document.getElementById(targetMap[tabName]).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.nav === tabName;
+        btn.className = active
+          ? 'nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl bg-brand-yellow text-neutral-950 font-black cursor-pointer'
+          : 'nav-tab flex flex-col items-center justify-center py-1.5 rounded-xl text-neutral-900 font-semibold cursor-pointer';
+      });
+
+      if (tabName === 'calculadora') recalculateStudioScheme();
+      document.querySelector('main').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      generateBrandAppIcons();
+      renderChallenge();
+      renderTable(false);
+      initStudioControls();
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+      });
+
+      document.getElementById('btnVerifyChallenge').addEventListener('click', verifyChallenge);
+
+      document.getElementById('btnNextChallenge').addEventListener('click', () => {
+        sound.click();
+        if (state.idx < CHALLENGES.length - 1) {
+          state.idx++;
+          renderChallenge();
+          document.querySelector('main').scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          state.idx++;
+          document.getElementById('viewRetos').classList.add('hidden');
+          document.getElementById('viewSummary').classList.remove('hidden');
+          document.getElementById('summaryPoints').textContent = `${state.points} pts`;
+          document.getElementById('summaryHits').textContent = `${state.hits} / ${CHALLENGES.length}`;
+          sound.ok();
+        }
+      });
+
+      document.getElementById('btnShowHint').addEventListener('click', () => {
+        sound.click();
+        const hb = document.getElementById('hintBox');
+        hb.textContent = CHALLENGES[state.idx].hint;
+        hb.classList.remove('hidden');
+      });
+
+      document.getElementById('btnRestartStudio').addEventListener('click', () => {
+        sound.click();
+        state.idx = 0;
+        state.points = 0;
+        state.hits = 0;
+        state.streak = 0;
+        document.getElementById('txtPoints').textContent = '0';
+        document.getElementById('txtStreak').textContent = 'Racha: 0 🔥';
+        switchTab('retos');
+        renderChallenge();
+      });
+
+      document.getElementById('chkOnlyFullStops').addEventListener('change', (e) => {
+        sound.click();
+        renderTable(e.target.checked);
+      });
+
+      document.getElementById('sbAperture').addEventListener('change', (e) => {
+        studioState.apertureIdx = parseInt(e.target.value, 10);
+        recalculateStudioScheme();
+      });
+
+      document.getElementById('sbIso').addEventListener('change', (e) => {
+        studioState.isoIdx = parseInt(e.target.value, 10);
+        recalculateStudioScheme();
+      });
+
+      document.getElementById('btnAddLight').addEventListener('click', addStudioLight);
+
+      document.getElementById('btnShareApp').addEventListener('click', shareMobileApp);
+      document.getElementById('btnShareCard').addEventListener('click', shareMobileApp);
+
+      document.getElementById('btnSound').addEventListener('click', () => {
+        sound.muted = !sound.muted;
+        const iconSpan = document.getElementById('iconSound');
+        iconSpan.innerHTML = sound.muted
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#feb000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`
+          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+      });
+
+      // Bloqueo preventivo de gestos pinch-zoom y doble toque en navegadores móviles
+      document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+      document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+    });
+
+    /* =========================================================================
+       9. GENERADOR DINÁMICO DE ICONO PWA 512x512 DATA URI (PANTALLA DE INICIO)
+       ========================================================================= */
+    function generateBrandAppIcons() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        // 1. Fondo amarillo corporativo oficial #feb000
+        ctx.fillStyle = '#feb000';
+        ctx.fillRect(0, 0, 512, 512);
+
+        // 2. Silueta del flash de mano inclinado en gris-marrón
+        ctx.save();
+        ctx.translate(245, 240);
+        ctx.rotate((-28 * Math.PI) / 180);
+        ctx.translate(-245, -240);
+
+        // Cabezal del flash
+        ctx.fillStyle = '#7D6C46';
+        roundRectCanvas(ctx, 162, 42, 166, 158, 24);
+        ctx.fill();
+
+        // Difusor / lente frontal gris
+        ctx.fillStyle = '#8C8984';
+        ctx.strokeStyle = '#685A3B';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.ellipse(245, 52, 78, 26, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Cuerpo principal del flash
+        ctx.fillStyle = '#7D6C46';
+        roundRectCanvas(ctx, 178, 206, 134, 194, 18);
+        ctx.fill();
+
+        // Zapata inferior
+        ctx.fillStyle = '#685A3B';
+        roundRectCanvas(ctx, 210, 400, 70, 26, 5);
+        ctx.fill();
+        ctx.restore();
+
+        // 3. Tipografía blanca redondeada "Flash Master"
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = '900 94px Inter, system-ui, -apple-system, sans-serif';
+        ctx.fillText('Flash', 256, 224);
+        ctx.fillText('Master', 256, 314);
+
+        // 4. Sello inferior "ZOOM hélicon ESCUELA DE FOTOGRAFÍA"
+        ctx.font = '900 42px Inter, system-ui, sans-serif';
+        ctx.fillText('Z', 178, 388);
+
+        // Dos diafragmas en lugar de las letras OO
+        drawApertureIcon(ctx, 212, 387, 17);
+        drawApertureIcon(ctx, 254, 387, 17);
+
+        ctx.fillText('M', 294, 388);
+
+        ctx.font = '800 38px Inter, system-ui, sans-serif';
+        ctx.fillText('hélicon', 256, 428);
+
+        ctx.font = '600 18px Inter, system-ui, sans-serif';
+        ctx.fillText('ESCUELA DE FOTOGRAFÍA', 256, 460);
+
+        // Línea blanca inferior
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(142, 474);
+        ctx.lineTo(370, 474);
+        ctx.stroke();
+
+        // Exportar PNG Data URI e inyectar en favicon, Apple Touch Icon y Web App Manifest Data URI
+        const pngDataUrl = canvas.toDataURL('image/png');
+        const faviconEl = document.getElementById('appFavicon');
+        const appleIconEl = document.getElementById('appleTouchIcon');
+        if (faviconEl) faviconEl.href = pngDataUrl;
+        if (appleIconEl) appleIconEl.href = pngDataUrl;
+
+        const manifestObj = {
+          name: 'FlashMaster — Zoom Hélicon escuela de fotografía',
+          short_name: 'FlashMaster',
+          description: 'Calculadora y juego educativo de iluminación con flash de mano por Fernando Pantaleón.',
+          start_url: '.',
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#feb000',
+          theme_color: '#feb000',
+          icons: [
+            {
+              src: pngDataUrl,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const manifestDataUri = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+        const manifestEl = document.getElementById('dynamicManifest');
+        if (manifestEl) manifestEl.href = manifestDataUri;
+      } catch (err) {
+        // Mantiene el manifiesto y favicon SVG Data URI estáticos del <head>
+      }
+    }
+
+    function roundRectCanvas(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawApertureIcon(ctx, cx, cy, radius) {
+      ctx.save();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Aspas interiores del diafragma
+      ctx.lineWidth = 2.2;
+      for (let i = 0; i < 6; i++) {
+        const angle = (i * Math.PI) / 3;
+        const x1 = cx + Math.cos(angle) * (radius * 0.35);
+        const y1 = cy + Math.sin(angle) * (radius * 0.35);
+        const x2 = cx + Math.cos(angle + 0.8) * radius;
+        const y2 = cy + Math.sin(angle + 0.8) * radius;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  </script>
+</body>
+</html>
