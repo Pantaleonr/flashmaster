@@ -3,15 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <!-- Directivas anti-caché para navegadores móviles y GitHub Pages -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
   <meta name="theme-color" content="#feb000" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="FlashMaster" />
   <meta name="application-name" content="FlashMaster" />
+
   <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23feb000'/%3E%3Cg transform='translate(245,240) rotate(-28) translate(-245,-240)'%3E%3Crect x='162' y='42' width='166' height='158' rx='24' fill='%237D6C46'/%3E%3Cellipse cx='245' cy='52' rx='78' ry='26' fill='%238C8984' stroke='%23685A3B' stroke-width='6'/%3E%3Crect x='178' y='206' width='134' height='194' rx='18' fill='%237D6C46'/%3E%3Crect x='210' y='400' width='70' height='26' rx='5' fill='%23685A3B'/%3E%3C/g%3E%3Ctext x='256' y='230' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='900' font-size='94'%3EFlash%3C/text%3E%3Ctext x='256' y='320' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='900' font-size='90'%3EMaster%3C/text%3E%3Ctext x='256' y='402' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='34'%3EZOOM h%C3%A9licon%3C/text%3E%3C/svg%3E" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="512x512" href="" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="512x512" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23feb000'/%3E%3Cg transform='translate(245,240) rotate(-28) translate(-245,-240)'%3E%3Crect x='162' y='42' width='166' height='158' rx='24' fill='%237D6C46'/%3E%3Cellipse cx='245' cy='52' rx='78' ry='26' fill='%238C8984' stroke='%23685A3B' stroke-width='6'/%3E%3Crect x='178' y='206' width='134' height='194' rx='18' fill='%237D6C46'/%3E%3Crect x='210' y='400' width='70' height='26' rx='5' fill='%23685A3B'/%3E%3C/g%3E%3Ctext x='256' y='230' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='900' font-size='94'%3EFlash%3C/text%3E%3Ctext x='256' y='320' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='900' font-size='90'%3EMaster%3C/text%3E%3Ctext x='256' y='402' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-weight='800' font-size='34'%3EZOOM h%C3%A9licon%3C/text%3E%3C/svg%3E" />
   <link id="dynamicManifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22FlashMaster%20%E2%80%94%20Zoom%20H%C3%A9licon%20escuela%20de%20fotograf%C3%ADa%22%2C%22short_name%22%3A%22FlashMaster%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23feb000%22%2C%22theme_color%22%3A%22%23feb000%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520fill%3D%27%2523feb000%27%2F%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27240%27%2520text-anchor%3D%27middle%27%2520fill%3D%27%2523FFFFFF%27%2520font-family%3D%27sans-serif%27%2520font-weight%3D%27900%27%2520font-size%3D%2796%27%253EFlash%253C%2Ftext%253E%253Ctext%2520x%3D%27256%27%2520y%3D%27330%27%2520text-anchor%3D%27middle%27%2520fill%3D%27%2523FFFFFF%27%2520font-family%3D%27sans-serif%27%2520font-weight%3D%27900%27%2520font-size%3D%2792%27%253EMaster%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D" />
+
   <title>FlashMaster App — Zoom Hélicon escuela de fotografía</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -480,7 +487,7 @@
             <div>
               <label for="sbAperture" class="text-xs font-mono font-bold text-neutral-700 block mb-1">Apertura (f/ + tercios)</label>
               <select id="sbAperture" class="w-full p-2.5 rounded-xl border-2 border-neutral-300 bg-white font-mono font-bold text-sm text-neutral-950 focus:border-brand-yellow">
-                <!-- Poblado dinámicamente desde PDF_TABLE_ROWS -->
+                <!-- Poblado dinámicamente -->
               </select>
             </div>
 
@@ -599,9 +606,14 @@
               <span class="inline-block px-2 py-0.5 rounded bg-brand-yellow text-neutral-950 text-[10px] font-mono font-black uppercase tracking-wider mb-1">Autoría y Desarrollo Didáctico</span>
               <h2 class="text-base font-black text-neutral-950 leading-tight">Fernando Pantaleón</h2>
               <p class="text-xs font-bold text-neutral-700">Zoom Hélicon escuela de fotografía</p>
-              <span class="inline-block mt-1.5 px-2 py-0.5 rounded bg-amber-100 text-amber-950 font-mono text-[10px] font-bold">
-                Icono PWA Instalable Activo
-              </span>
+              <button type="button" onclick="actualizarApp()" class="mt-2 px-3 py-1.5 rounded-xl bg-neutral-950 hover:bg-neutral-800 active:scale-95 text-brand-yellow font-mono text-[11px] font-black inline-flex items-center gap-1.5 shadow-xs transition cursor-pointer" aria-label="Buscar y cargar la última versión de la aplicación">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+                <span>Actualiza la aplicación</span>
+              </button>
             </div>
           </div>
           <p class="text-xs text-neutral-600 leading-relaxed pt-2 border-t border-neutral-200">
@@ -784,10 +796,8 @@
     /* =========================================================================
        2. DATOS DE EQUIVALENCIAS DEL PDF Y ESCALAS EN TERCIOS
        ========================================================================= */
-    const FULL_STOPS_F = [1.4, 2, 2.8, 4, 5.6, 8, 11, 16, 22];
     const POWER_STEPS = ['1/1', '1/2', '1/4', '1/8', '1/16', '1/32', '1/64', '1/128', '1/256'];
 
-    // Escala completa de aperturas con tercios (cada índice = 1/3 de paso)
     const APERTURE_THIRDS = [
       { label: 'f/1.4 (Paso entero)', val: 1.4, idx: 0, full: true },
       { label: 'f/1.6 (+1/3)', val: 1.6, idx: 1, full: false },
@@ -816,7 +826,6 @@
       { label: 'f/22 (Paso entero)', val: 22, idx: 24, full: true }
     ];
 
-    // Escala completa de ISO con tercios hasta 12800 (cada índice = 1/3 de paso respecto a ISO 100)
     const ISO_THIRDS = [
       { label: 'ISO 100 (Base NG)', val: 100, idx: 0, full: true },
       { label: 'ISO 125 (+1/3)', val: 125, idx: 1, full: false },
@@ -842,7 +851,6 @@
       { label: 'ISO 12800 (+7 pasos)', val: 12800, idx: 21, full: true }
     ];
 
-    // Lista amplia de velocidades de obturación desplazable (con indicaciones de sincronización y HSS)
     const SHUTTER_OPTIONS = [
       { id: '1s', label: '1"', tag: 'Sincro lenta (ambiente alto)', hssThirds: 0 },
       { id: '1_2', label: '1/2"', tag: 'Sincro lenta', hssThirds: 0 },
@@ -869,7 +877,6 @@
       { id: '1_8000', label: '1/8000"', tag: 'HSS (+5 pasos sobre sincro)', hssThirds: 15 }
     ];
 
-    // Escala de potencias en tercios según la tabla del PDF
     const FLASH_POWER_THIRDS = [
       '1/1', '1/2+0,7', '1/2+0,3',
       '1/2', '1/4+0,7', '1/4+0,3',
@@ -882,7 +889,6 @@
       '1/256'
     ];
 
-    // Filas completas de la tabla oficial del PDF (Pasos enteros y tercios)
     const PDF_TABLE_ROWS = [
       { inc: 'Paso entero', f: 'f/1.4', shutter: '1"', iso: '100', flash: '1/1', full: true },
       { inc: '+ 1/3 paso', f: 'f/1.6', shutter: '1/1.3"', iso: '125', flash: '1/2+0,7', full: false },
@@ -1152,14 +1158,15 @@
     }
 
     /* =========================================================================
-       5. COMPARTIR FÁCILMENTE EN MÓVIL (WEB SHARE API + FALLBACK PORTAPAPELES)
+       5. COMPARTIR Y ACTUALIZACIÓN SEGURA (COMPATIBLE CON GEMINI E IOS)
        ========================================================================= */
     async function shareMobileApp() {
       sound.click();
+      const cleanUrl = window.location.origin + window.location.pathname;
       const shareData = {
         title: 'FlashMaster App — Escuela de Fotografía',
         text: 'Practica el cálculo de Número Guía, distancia, rebotes y potencia de flash con esta app interactiva de clase:',
-        url: window.location.href
+        url: cleanUrl
       };
 
       if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
@@ -1172,7 +1179,6 @@
         }
       }
 
-      // Fallback fiable para iFrame / escritorio / navegadores sin Web Share
       const copyText = `${shareData.text} ${shareData.url}`;
       const temp = document.createElement('textarea');
       temp.value = copyText;
@@ -1187,6 +1193,34 @@
         showToast('📲 Guarda esta página en tu pantalla de inicio');
       }
       document.body.removeChild(temp);
+    }
+
+    async function actualizarApp() {
+      sound.click();
+      showToast('🔄 Buscando y cargando última versión...');
+
+      // 1. Si se ejecuta en visor aislado (Gemini Canvas / srcdoc / blob / local), recarga sin alterar URL
+      if (
+        window.location.protocol === 'about:' ||
+        window.location.protocol === 'blob:' ||
+        window.location.protocol === 'file:'
+      ) {
+        setTimeout(() => window.location.reload(), 350);
+        return;
+      }
+
+      // 2. En GitHub Pages / iPhone: limpia cachés almacenadas y fuerza descarga limpia
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch (e) {}
+
+      setTimeout(() => {
+        const urlSinCache = window.location.origin + window.location.pathname + '?v=' + Date.now();
+        window.location.replace(urlSinCache);
+      }, 350);
     }
 
     /* =========================================================================
@@ -1372,66 +1406,6 @@
     }
 
     /* =========================================================================
-       7. CALCULADORA DE PLATÓ EN TIEMPO REAL
-       ========================================================================= */
-    function updateSandbox() {
-      const gn = parseFloat(document.getElementById('sbGn').value);
-      const mode = document.getElementById('sbMode').value;
-      const rawDist = parseFloat(document.getElementById('sbDist').value);
-      const modLoss = parseInt(document.getElementById('sbModifier').value, 10);
-      const camF = parseFloat(document.getElementById('sbAperture').value);
-      const camIso = parseInt(document.getElementById('sbIso').value, 10);
-      const shutterExtra = parseInt(document.getElementById('sbShutter').value, 10);
-
-      document.getElementById('sbDistVal').textContent = `${rawDist.toFixed(1)} m`;
-
-      const effDist = mode === 'bounce' ? rawDist * 2 : rawDist;
-      const rawBaseF = gn / effDist;
-
-      let closestF = FULL_STOPS_F[0];
-      let minDiff = Math.abs(Math.log2(rawBaseF) - Math.log2(closestF));
-      FULL_STOPS_F.forEach(f => {
-        const diff = Math.abs(Math.log2(rawBaseF) - Math.log2(f));
-        if (diff < minDiff) {
-          minDiff = diff;
-          closestF = f;
-        }
-      });
-
-      const idxBaseF = FULL_STOPS_F.indexOf(closestF);
-      const idxCamF = FULL_STOPS_F.indexOf(camF);
-      const fStopsDiff = idxCamF - idxBaseF;
-      const isoStopsDiff = -Math.round(Math.log2(camIso / 100));
-      const extraStops = modLoss + shutterExtra;
-      const totalStopsFromFull = fStopsDiff + isoStopsDiff + extraStops;
-
-      document.getElementById('sbResEffDist').textContent = `${effDist.toFixed(1)} m`;
-      document.getElementById('sbResBaseF').textContent = `f/${closestF}`;
-      document.getElementById('sbResBalance').textContent = `${totalStopsFromFull > 0 ? '+' : ''}${totalStopsFromFull} pasos`;
-
-      const badge = document.getElementById('sbStatusBadge');
-      const finalEl = document.getElementById('sbFinalPower');
-      const noteEl = document.getElementById('sbFinalNote');
-
-      if (totalStopsFromFull > 0) {
-        badge.className = 'px-2 py-0.5 rounded bg-red-500/20 text-red-300 font-mono text-[11px] font-bold';
-        badge.textContent = 'FALTA LUZ';
-        finalEl.textContent = '1/1 Máx';
-        noteEl.textContent = `Faltan ${totalStopsFromFull} paso(s): acerca el flash o sube ISO.`;
-      } else if (totalStopsFromFull < -8) {
-        badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[11px] font-bold';
-        badge.textContent = 'EXCESO LUZ';
-        finalEl.textContent = '1/256 Mín';
-        noteEl.textContent = 'Demasiada potencia: aleja el flash o cierra f/.';
-      } else {
-        badge.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold';
-        badge.textContent = 'ÓPTIMA';
-        finalEl.textContent = POWER_STEPS[Math.abs(totalStopsFromFull)];
-        noteEl.textContent = `Ajuste equilibrado (${totalStopsFromFull} pasos desde 1/1).`;
-      }
-    }
-
-    /* =========================================================================
        7. CALCULADORA MULTILUZ DE PLATÓ EN TIEMPO REAL (HASTA 4 LUCES + TERCIOS)
        ========================================================================= */
     const studioState = {
@@ -1533,7 +1507,6 @@
       btnAdd.classList.toggle('opacity-40', count >= 4);
 
       container.innerHTML = studioState.lights.map((light, index) => {
-        const role = LIGHT_ROLES[light.roleIdx];
         const isPrimary = index === 0;
         return `
           <article class="bg-white rounded-2xl p-4 border-2 ${isPrimary ? 'border-neutral-950' : 'border-neutral-200'} space-y-3 shadow-2xs" data-light-uid="${light.uid}">
@@ -1625,7 +1598,6 @@
         `;
       }).join('');
 
-      // Vincular eventos de cada luz
       container.querySelectorAll('[data-field]').forEach(el => {
         el.addEventListener('input', (e) => {
           const uid = parseInt(e.target.dataset.uid, 10);
@@ -1660,7 +1632,6 @@
       const camIsoObj = ISO_THIRDS[studioState.isoIdx];
       const shutterObj = SHUTTER_OPTIONS.find(s => s.id === studioState.shutterId) || SHUTTER_OPTIONS[8];
 
-      // Actualizar HUD superior
       document.getElementById('sbHudAperture').textContent = `f/${camApObj.val}`;
       document.getElementById('sbHudIso').textContent = `ISO ${camIsoObj.val}`;
       document.getElementById('sbHudShutter').textContent = shutterObj.label;
@@ -1673,7 +1644,6 @@
         const effDist = light.mode === 'bounce' ? light.dist * 2 : light.dist;
         const rawBaseF = light.gn / effDist;
 
-        // Buscar índice de apertura más cercano en tercios
         let closestAp = APERTURE_THIRDS[0];
         let minDiff = Math.abs(Math.log2(rawBaseF) - Math.log2(closestAp.val));
         APERTURE_THIRDS.forEach(a => {
@@ -1684,14 +1654,9 @@
           }
         });
 
-        // Cálculo en tercios de paso:
-        // 1) Diferencia entre f/ de cámara y f/ base del flash (en tercios)
         const apDiffThirds = camApObj.idx - closestAp.idx;
-        // 2) Diferencia de ISO respecto a ISO 100 (cada índice es +1/3 paso de ISO -> resta 1/3 al flash)
         const isoDiffThirds = -camIsoObj.idx;
-        // 3) Pérdida por modificador (pasos completos * 3) + HSS (en tercios) + Ratio deseado de esa luz
         const extraThirds = (light.modLoss * 3) + shutterObj.hssThirds + light.ratioThirds;
-
         const totalThirdsFromFull = apDiffThirds + isoDiffThirds + extraThirds;
 
         const outBadge = document.getElementById(`lightPowerOut_${light.uid}`);
@@ -1724,7 +1689,6 @@
           `;
         }
 
-        // Dibujar unidad en el diagrama cenital SVG
         const role = LIGHT_ROLES[light.roleIdx];
         const lx = role.pos.x;
         const ly = role.pos.y;
@@ -1786,7 +1750,12 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      // Genera inmediatamente el icono y espera a las fuentes para el renderizado tipográfico final
       generateBrandAppIcons();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => generateBrandAppIcons());
+      }
+
       renderChallenge();
       renderTable(false);
       initStudioControls();
@@ -1848,7 +1817,6 @@
       });
 
       document.getElementById('btnAddLight').addEventListener('click', addStudioLight);
-
       document.getElementById('btnShareApp').addEventListener('click', shareMobileApp);
 
       document.getElementById('btnSound').addEventListener('click', () => {
@@ -1859,7 +1827,6 @@
           : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
       });
 
-      // Bloqueo preventivo de gestos pinch-zoom y doble toque en navegadores móviles
       document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
       document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
     });
@@ -1884,12 +1851,10 @@
         ctx.rotate((-28 * Math.PI) / 180);
         ctx.translate(-245, -240);
 
-        // Cabezal del flash
         ctx.fillStyle = '#7D6C46';
         roundRectCanvas(ctx, 162, 42, 166, 158, 24);
         ctx.fill();
 
-        // Difusor / lente frontal gris
         ctx.fillStyle = '#8C8984';
         ctx.strokeStyle = '#685A3B';
         ctx.lineWidth = 6;
@@ -1898,12 +1863,10 @@
         ctx.fill();
         ctx.stroke();
 
-        // Cuerpo principal del flash
         ctx.fillStyle = '#7D6C46';
         roundRectCanvas(ctx, 178, 206, 134, 194, 18);
         ctx.fill();
 
-        // Zapata inferior
         ctx.fillStyle = '#685A3B';
         roundRectCanvas(ctx, 210, 400, 70, 26, 5);
         ctx.fill();
@@ -1921,7 +1884,6 @@
         ctx.font = '900 42px Inter, system-ui, sans-serif';
         ctx.fillText('Z', 178, 388);
 
-        // Dos diafragmas en lugar de las letras OO
         drawApertureIcon(ctx, 212, 387, 17);
         drawApertureIcon(ctx, 254, 387, 17);
 
@@ -1933,7 +1895,6 @@
         ctx.font = '600 18px Inter, system-ui, sans-serif';
         ctx.fillText('ESCUELA DE FOTOGRAFÍA', 256, 460);
 
-        // Línea blanca inferior
         ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
@@ -1941,7 +1902,6 @@
         ctx.lineTo(370, 474);
         ctx.stroke();
 
-        // Exportar PNG Data URI e inyectar en favicon, Apple Touch Icon y Web App Manifest Data URI
         const pngDataUrl = canvas.toDataURL('image/png');
         const faviconEl = document.getElementById('appFavicon');
         const appleIconEl = document.getElementById('appleTouchIcon');
@@ -1997,7 +1957,6 @@
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Aspas interiores del diafragma
       ctx.lineWidth = 2.2;
       for (let i = 0; i < 6; i++) {
         const angle = (i * Math.PI) / 3;
