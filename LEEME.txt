@@ -1,0 +1,23 @@
+FLASHMASTER v3 (nuevo diseño, 25-12-2026) · Zoom Hélicon escuela de fotografía
+====================================================
+
+Qué hay en esta carpeta
+  index.html ............ la página de la app
+  privacidad.html ....... política de privacidad y aviso legal (su dirección es la que se pone en App Store y Google Play)
+  app.js ................ el funcionamiento (retos, plató, tabla)
+  styles.css ............ los estilos ya preparados (no hace falta internet)
+  sw.js ................. permite usar la app sin conexión
+  manifest.webmanifest .. nombre e icono al instalarla en el móvil
+  fonts/ ................ Lexend, Barlow y Barlow Condensed del kit de marca
+  icons/ e img/ ......... isotipo y logotipo oficiales del kit
+  src/ y tailwind.config.js  solo hacen falta para volver a generar styles.css
+
+Cómo publicarla en GitHub Pages
+  1. Sube TODOS los archivos y carpetas al repositorio (sustituyen al index.html anterior).
+  2. La dirección de la app es la misma de antes.
+  3. Cada vez que cambies algo, abre sw.js y sube el número de VERSION
+     (por ejemplo flashmaster-v2.0.1) para que los móviles reciban la nueva versión.
+
+Si cambias textos o clases de diseño
+  Vuelve a generar styles.css con:
+  npx tailwindcss@3 -c tailwind.config.js -i src/input.css -o styles.css --minify
